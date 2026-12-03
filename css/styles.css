@@ -1,7 +1,6 @@
 :root {
     --page: #e7e4dd;
     --slide: #f8f3e6;
-    --card: #fffdf7;
     --ink: #1e1d1b;
     --ink-soft: #625d55;
     --line: rgba(30, 29, 27, 0.1);
@@ -11,7 +10,6 @@
     --green: #57a64a;
     --mustard: #e3b04b;
     --sky: #ffffff;
-    --pink: #e58db2;
     --tomato: #e0563b;
     --olive: #6f7a2e;
     --navy: #26438c;
@@ -71,8 +69,7 @@ ul {
 .project-type,
 .project-actions a,
 .experience-date,
-.resume-btn,
-.contact-buttons a {
+.resume-btn {
     font-family: var(--sans);
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -155,16 +152,6 @@ ul {
     color: var(--slide);
 }
 
-.btn-solid {
-    background: var(--ink);
-    color: var(--slide);
-}
-
-.btn-solid:hover {
-    background: var(--blue);
-    border-color: var(--blue);
-}
-
 /* ============ Side rail ============ */
 .side-rail {
     position: fixed;
@@ -198,26 +185,13 @@ ul {
 }
 
 /* Little colour blocks pinned to slide corners */
-.color-bar,
 .color-block {
     position: absolute;
     display: block;
-}
-
-.color-bar {
-    top: 26px;
-    left: 26px;
-    width: 120px;
-    height: 14px;
-}
-
-.color-block {
     width: 26px;
     height: 26px;
 }
 
-.bar-green { background: var(--green); }
-.block-blue { background: var(--blue); }
 .block-sky { background: var(--sky); top: 30px; right: 30px; }
 .block-mustard { background: var(--mustard); right: 32px; bottom: 32px; width: 22px; height: 16px; }
 
@@ -1222,12 +1196,6 @@ footer {
     font-size: 0.85rem;
 }
 
-footer .credit {
-    margin-top: 4px;
-    font-size: 0.72rem;
-    opacity: 0.75;
-}
-
 /* ============ Responsive ============ */
 @media (max-width: 1100px) {
     .slide-title {
@@ -1363,13 +1331,6 @@ footer .credit {
 
     .experience-list {
         padding: 4px 20px;
-    }
-
-    .color-bar {
-        top: 16px;
-        left: 22px;
-        width: 70px;
-        height: 8px;
     }
 
     .block-sky {
