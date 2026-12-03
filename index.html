@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;700&family=Libre+Caslon+Text&display=swap"
         rel="stylesheet">
 
     <!-- FontAwesome for Social Icons -->
@@ -62,24 +62,43 @@
 
         <!-- Title slide -->
         <section class="slide slide-title" id="top">
-            <div class="title-left">
-                <h1 class="title-name">Hi! I'm<br>Saanvi</h1>
-                <span class="title-rule" aria-hidden="true"></span>
-                <p class="title-intro">Data Science undergrad at MPSTME, NMIMS and former Data Engineering intern at PwC.
-                    I build ML models, multi-agent GenAI pipelines and analytics on real-world data.</p>
-                <p class="title-now">Currently a Software Engineering Intern at SecureBima.</p>
-                <details class="project-index">
-                    <summary>Browse <span class="project-count"></span> projects</summary>
-                    <nav aria-label="Project index">
-                        <ol></ol>
-                    </nav>
-                </details>
+            <svg class="hero-defs" width="0" height="0" aria-hidden="true">
+                <filter id="hero-paint">
+                    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7" />
+                    <feDisplacementMap in="SourceGraphic" scale="16" />
+                </filter>
+            </svg>
+
+            <div class="hero-l">
+                <p class="hero-kicker">Portfolio<br>Edition 2026</p>
+                <div class="hero-bl">
+                    <p class="hero-intro">B.Tech Computer Science (Data Science) student at MPSTME, NMIMS in Mumbai.
+                        Former Data Engineering intern at PwC, now a Software Engineering intern at SecureBima.
+                        I build ML models, multi-agent GenAI pipelines and analytics on real-world data.</p>
+                    <p class="hero-caps">Data<br>Science</p>
+                </div>
             </div>
 
-            <img class="title-art" src="./assets/images/orchid.jpg" alt="Geometric illustration of a pink orchid">
+            <div class="hero-c">
+                <div class="hero-figure">
+                    <svg viewBox="0 0 300 220" aria-hidden="true">
+                        <path filter="url(#hero-paint)"
+                            d="M40 120C20 70 70 18 150 14c80-4 140 36 132 96-6 44-40 70-60 64-26-8-40-46-80-46s-70 34-88 26c-12-6-6-18-14-34z" />
+                    </svg>
+                    <div class="hero-ph">
+                        <img src="./assets/images/saanvi-photo.jpg"
+                            alt="Saanvi standing at a mountain campsite under a blue sky">
+                    </div>
+                </div>
+                <h1 class="hero-name">Saanvi Kanodia</h1>
+            </div>
 
-            <div class="title-right">
-                <span class="color-block block-blue" aria-hidden="true"></span>
+            <div class="hero-r">
+                <span class="hero-mono" aria-hidden="true">S</span>
+                <div class="hero-stack">
+                    <p class="hero-vert">Open to data science,<br>ML and AI roles</p>
+                    <a class="hero-sq" href="#contact" aria-label="Get in touch"></a>
+                </div>
             </div>
         </section>
 
@@ -480,8 +499,9 @@
 
         // Build the clickable project index from the card titles
         const indexList = document.querySelector('.project-index ol');
-        document.querySelector('.project-count').textContent = cards.length;
-        cards.forEach((card, i) => {
+        const countEl = document.querySelector('.project-count');
+        if (countEl) countEl.textContent = cards.length;
+        if (indexList) cards.forEach((card, i) => {
             const title = card.querySelector('.project-title').textContent.trim();
             card.id = 'project-' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             const li = document.createElement('li');
