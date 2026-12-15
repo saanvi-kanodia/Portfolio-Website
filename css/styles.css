@@ -19,7 +19,7 @@
     --nav-h: 68px;
     --hero-display: 'Josefin Sans', 'Futura', 'Century Gothic', Arial, sans-serif;
     --hero-serif: 'Libre Caslon Text', 'Baskerville', Georgia, serif;
-    --slide-shadow: 0 22px 44px -18px rgba(40, 34, 24, 0.28), 0 3px 10px rgba(40, 34, 24, 0.06);
+    --slide-shadow: 0 12px 24px -12px rgba(40, 34, 24, 0.14), 0 2px 6px rgba(40, 34, 24, 0.04);
 }
 
 * {
@@ -662,7 +662,7 @@ ul {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .project-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 34px 40px -24px rgba(40, 34, 24, 0.5), 0 3px 10px rgba(40, 34, 24, 0.06);
+        box-shadow: 0 18px 24px -14px rgba(40, 34, 24, 0.25), 0 2px 6px rgba(40, 34, 24, 0.04);
     }
 
     .project-card:hover img {
@@ -842,7 +842,7 @@ ul {
     padding: 4px 34px;
     background: var(--slide);
     border-radius: 2px;
-    box-shadow: 0 14px 34px -16px rgba(40, 34, 24, 0.3);
+    box-shadow: 0 8px 18px -10px rgba(40, 34, 24, 0.15);
 }
 
 .experience-card {
@@ -981,7 +981,7 @@ ul {
     font-size: 0.72rem;
     font-weight: 500;
     text-decoration: none;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
     transition: background 0.2s ease, color 0.2s ease;
 }
 
