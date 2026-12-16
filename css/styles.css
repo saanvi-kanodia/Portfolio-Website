@@ -216,7 +216,7 @@ ul {
 .hero-l {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 40px;
 }
 
@@ -224,10 +224,6 @@ ul {
     display: flex;
     flex-direction: column;
     gap: 30px;
-}
-
-.hero-kicker {
-    font: 400 1.05rem/1.2 var(--hero-serif);
 }
 
 .hero-intro {
@@ -1228,6 +1224,7 @@ footer {
     .slide-title {
         grid-template-columns: minmax(0, 1fr);
         min-height: 0;
+        overflow: hidden;
     }
 
     .hero-c {
@@ -1342,12 +1339,46 @@ footer {
 }
 
 @media (max-width: 640px) {
+    .projects-grid {
+        gap: 16px;
+    }
+
     .project-card {
         grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
     }
 
     .project-card .img-wrapper {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 2 / 1;
+    }
+
+    .project-card.contain-image img {
+        padding: 10px;
+    }
+
+    .project-info {
+        gap: 6px;
+        padding: 16px 16px 16px;
+    }
+
+    .project-info::after {
+        right: 16px;
+        bottom: 16px;
+        width: 20px;
+    }
+
+    .project-title {
+        font-size: 1rem;
+    }
+
+    .project-description {
+        -webkit-line-clamp: 3;
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+    .project-actions {
+        padding-top: 4px;
     }
 
     .projects-opener {
@@ -1374,5 +1405,18 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+}
+
+/* keep the blue paint inside the title card on narrow phones */
+@media (max-width: 480px) {
+    .hero-figure {
+        width: min(78%, 290px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-figure svg {
+        left: -14%;
     }
 }
