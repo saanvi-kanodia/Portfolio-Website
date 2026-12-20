@@ -1067,12 +1067,112 @@ ul {
     color: var(--ink-soft);
 }
 
+/* Message form: underlined fields, in keeping with the ruled lines elsewhere */
+.contact-form {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    margin-top: 6px;
+}
+
+.cf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cf-wide,
+.cf-status {
+    grid-column: 1 / -1;
+}
+
+.cf-field label {
+    font: 600 0.72rem var(--hero-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.cf-field input,
+.cf-field textarea {
+    width: 100%;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--ink-soft);
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font: 400 1rem/1.5 var(--sans);
+}
+
+.cf-field textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.cf-field ::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+.cf-field input:focus,
+.cf-field textarea:focus {
+    outline: 0;
+    border-bottom-color: var(--blue);
+    box-shadow: 0 1px 0 var(--blue);
+}
+
+/* Spam trap: people never see it, bots fill it in */
+.cf-trap {
+    position: absolute;
+    left: -9999px;
+}
+
+.contact-form button {
+    justify-self: start;
+    grid-column: 1 / -1;
+    padding: 13px 22px 11px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--slide);
+    font: 600 0.76rem var(--hero-display);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.contact-form button:hover {
+    background: none;
+    color: var(--ink);
+}
+
+.contact-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.cf-status {
+    font-size: 0.9rem;
+}
+
+.cf-status:empty {
+    display: none;
+}
+
+.contact-or {
+    margin-top: 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font: 400 0.82rem/1.4 var(--hero-serif);
+    color: var(--ink-soft);
+}
+
 .contact-mail {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    margin-top: 6px;
 }
 
 .contact-mail code {
@@ -1123,6 +1223,7 @@ ul {
     border-color: var(--blue);
 }
 
+.contact-form button:focus-visible,
 .contact-mail button:focus-visible,
 .contact-links a:focus-visible {
     outline: 2px solid var(--blue);
@@ -1315,6 +1416,10 @@ footer {
 
     .split-text {
         padding: 36px 22px 48px;
+    }
+
+    .contact-form {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .part-head {

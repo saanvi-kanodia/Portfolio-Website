@@ -572,7 +572,27 @@
             <div class="split-text contact-l">
                 <p class="part-num"><span>Part.</span>04</p>
                 <h2 class="contact-kicker">Let's talk</h2>
-                <p class="contact-sub">The best way to reach me is email. I'm open to data science, ML and AI roles.</p>
+                <p class="contact-sub">Reach out if you're interested in working on a project, creating a product together, or have anything exciting to tell me about. I'm also open to data science, ML and AI roles.</p>
+                <form class="contact-form" id="contact-form" action="https://formsubmit.co/saanvi.kanodia05@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="New message from your portfolio">
+                    <input type="hidden" name="_template" value="table">
+                    <input class="cf-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="cf-field">
+                        <label for="cf-name">Name</label>
+                        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-email">Email</label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+                    </div>
+                    <div class="cf-field cf-wide">
+                        <label for="cf-message">Message</label>
+                        <textarea id="cf-message" name="message" rows="4" maxlength="4000" placeholder="What's on your mind?" required></textarea>
+                    </div>
+                    <button type="submit">Send message</button>
+                    <p class="cf-status" role="status"></p>
+                </form>
+                <p class="contact-or">Or email me directly</p>
                 <div class="contact-mail">
                     <code id="contact-email">saanvi.kanodia05@gmail.com</code>
                     <button type="button" id="copy-email">Copy</button>
@@ -712,6 +732,39 @@
                 sel.addRange(r);
                 e.target.textContent = 'Selected';
             });
+        });
+
+        // Contact form: sends in the background through FormSubmit; if that fails, offers the same message as an email
+        const form = document.getElementById('contact-form');
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const status = form.querySelector('.cf-status');
+            const data = new FormData(form);
+            btn.disabled = true;
+            btn.textContent = 'Sending';
+            status.textContent = '';
+            try {
+                const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+                    method: 'POST',
+                    headers: { Accept: 'application/json' },
+                    body: data
+                });
+                const out = await res.json();
+                if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+                form.reset();
+                status.textContent = "Thanks, your message is on its way. I'll get back to you soon.";
+            } catch (err) {
+                console.warn('Contact form:', err.message);
+                const a = document.createElement('a');
+                a.href = 'mailto:' + document.getElementById('contact-email').textContent
+                    + '?subject=' + encodeURIComponent('Message from ' + data.get('name'))
+                    + '&body=' + encodeURIComponent(data.get('message'));
+                a.textContent = 'Send it from your email app instead';
+                status.append("That didn't go through. ", a, '.');
+            }
+            btn.disabled = false;
+            btn.textContent = 'Send message';
         });
 
         // Contact print: redrawn as coloured dots that scatter from the pointer and settle back into the picture
