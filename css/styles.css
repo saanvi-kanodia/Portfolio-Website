@@ -1042,10 +1042,11 @@ ul {
 }
 
 .slide-contact {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .contact-l {
+    padding-right: 32px;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -1060,7 +1061,7 @@ ul {
 }
 
 .contact-sub {
-    max-width: 40ch;
+    text-wrap: pretty;
     font-size: 0.86rem;
     font-weight: 300;
     line-height: 1.65;
@@ -1246,7 +1247,7 @@ ul {
 
 .print {
     position: relative;
-    width: min(78%, 400px);
+    width: min(94%, 560px);
     margin: 0;
 }
 
@@ -1368,6 +1369,7 @@ footer {
 
     .contact-art {
         min-height: 240px;
+        padding-bottom: 32px;
     }
 
     .experience-card {
@@ -1416,6 +1418,10 @@ footer {
 
     .split-text {
         padding: 36px 22px 48px;
+    }
+
+    .contact-l {
+        padding-right: 22px;
     }
 
     .contact-form {
