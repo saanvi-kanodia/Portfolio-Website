@@ -1511,6 +1511,52 @@ footer {
     .po-vert {
         writing-mode: horizontal-tb;
     }
+
+}
+
+@media (max-width: 1000px) {
+    /* About on phones and tablets: the collage becomes a normal stacked grid with fixed photo shapes,
+       and the resume button sits under it instead of over the pictures */
+    .about-collage {
+        min-height: 0;
+        padding-bottom: 6px;
+        background: var(--slide);
+    }
+
+    .collage {
+        position: static;
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        grid-template-areas:
+            "me    me"
+            "iris  ens"
+            "crowd crowd"
+            "gold  acm"
+            "yt    yt";
+    }
+
+    .collage img {
+        aspect-ratio: 4 / 3;
+        height: auto;
+    }
+
+    .c-me,
+    .c-crowd {
+        aspect-ratio: 3 / 2 !important;
+    }
+
+    .c-yt {
+        aspect-ratio: 2 / 1 !important;
+    }
+
+    .about-collage .resume-btn {
+        position: static;
+        display: block;
+        margin: 6px 6px 0;
+        text-align: center;
+        border: 1px solid var(--ink);
+        box-shadow: none;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
