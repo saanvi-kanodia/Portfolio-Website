@@ -941,6 +941,7 @@ ul {
     height: 100%;
     min-height: 0;
     object-fit: cover;
+    border-radius: 10px;
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s;
 }
 
@@ -979,6 +980,10 @@ ul {
     text-decoration: none;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
     transition: background 0.2s ease, color 0.2s ease;
+}
+
+.resume-end {
+    display: none;
 }
 
 .resume-btn:hover {
@@ -1073,14 +1078,14 @@ ul {
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 24px;
-    margin-top: 6px;
+    gap: 12px 20px;
+    margin-top: 2px;
 }
 
 .cf-field {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0;
 }
 
 .cf-wide,
@@ -1089,25 +1094,25 @@ ul {
 }
 
 .cf-field label {
-    font: 600 0.72rem var(--hero-display);
-    letter-spacing: 0.16em;
+    font: 600 0.64rem var(--hero-display);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .cf-field input,
 .cf-field textarea {
     width: 100%;
-    padding: 8px 0;
+    padding: 5px 0;
     border: 0;
     border-bottom: 1px solid var(--ink-soft);
     border-radius: 0;
     background: none;
     color: var(--ink);
-    font: 400 1rem/1.5 var(--sans);
+    font: 400 0.9rem/1.4 var(--sans);
 }
 
 .cf-field textarea {
-    min-height: 96px;
+    min-height: 58px;
     resize: vertical;
 }
 
@@ -1132,11 +1137,12 @@ ul {
 .contact-form button {
     justify-self: start;
     grid-column: 1 / -1;
-    padding: 13px 22px 11px;
+    margin-top: 4px;
+    padding: 9px 16px 7px;
     border: 1px solid var(--ink);
     background: var(--ink);
     color: var(--slide);
-    font: 600 0.76rem var(--hero-display);
+    font: 600 0.68rem var(--hero-display);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     cursor: pointer;
@@ -1162,8 +1168,8 @@ ul {
 }
 
 .contact-or {
-    margin-top: 10px;
-    padding-top: 22px;
+    margin-top: 4px;
+    padding-top: 16px;
     border-top: 1px solid var(--line);
     font: 400 0.82rem/1.4 var(--hero-serif);
     color: var(--ink-soft);
@@ -1428,6 +1434,12 @@ footer {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    /* 16px keeps iPhones from zooming the page when a field is tapped */
+    .cf-field input,
+    .cf-field textarea {
+        font-size: 16px;
+    }
+
     .part-head {
         flex-wrap: wrap;
         gap: 14px;
@@ -1439,6 +1451,14 @@ footer {
 
     .experience-list {
         padding: 4px 20px;
+    }
+
+    /* keep the paint at its own proportions on narrow screens, so the dots stay fine
+       instead of being blown up behind the heading */
+    .exp-paint {
+        inset: 0 auto auto 0;
+        height: auto;
+        aspect-ratio: 3 / 2;
     }
 
     /* Phones draw the arrow as a chunky emoji, so the links go without it */
@@ -1531,37 +1551,193 @@ footer {
 
     .collage {
         position: static;
+        max-width: 560px;
+        margin: 0 auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-rows: none;
         grid-auto-rows: auto;
         grid-template-areas:
-            "me    me"
-            "iris  ens"
-            "crowd crowd"
-            "gold  acm"
-            "yt    yt";
+            "me    iris  ens"
+            "me    crowd gold"
+            "yt    yt    acm";
     }
 
+    /* the single cells are squares; the wide ones take their height from the row */
     .collage img {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 1;
         height: auto;
     }
 
+    .c-me {
+        object-position: 50% 70% !important;
+    }
+
     .c-me,
-    .c-crowd {
-        aspect-ratio: 3 / 2 !important;
-    }
-
     .c-yt {
-        aspect-ratio: 2 / 1 !important;
+        aspect-ratio: auto !important;
+        height: auto;
+        min-height: 0;
+        contain: size;
+        align-self: stretch;
+        justify-self: stretch;
     }
 
+    /* the resume button moves from the photos to the end of the section */
     .about-collage .resume-btn {
+        display: none;
+    }
+
+    .resume-btn.resume-end {
         position: static;
         display: block;
-        margin: 6px 6px 0;
+        margin: 28px 0 22px;
         text-align: center;
         border: 1px solid var(--ink);
+        border-radius: 10px;
         box-shadow: none;
+    }
+}
+
+/* ============ Projects on phones: a stack of file folders ============ */
+/* Each project is a folder whose title is its tab. Folders overlap like a filing drawer;
+   tapping a tab opens that folder (script adds .is-open), the rest stay closed. */
+@media (max-width: 640px) {
+    /* no opener card on phones: just the word Projects on the page */
+    .projects-opener {
+        display: block;
+        margin-bottom: 18px;
+        padding: 8px 4px 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .projects-opener .po-spine,
+    .projects-opener .part-num,
+    .projects-opener .po-sub,
+    .projects-opener .filters {
+        display: none;
+    }
+
+    /* same face as the About and Experience titles */
+    .projects-opener .po-kicker {
+        font-family: var(--serif);
+        font-size: 1.9rem;
+        font-weight: 600;
+        line-height: 1.1;
+    }
+
+    .projects-grid {
+        gap: 0;
+        padding-top: 38px;
+    }
+
+    .project-card {
+        --f: #efbd4c;
+        --fi: #3f3426;
+        --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0.7 -0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 60px;
+        padding: 0 16px;
+        border-radius: 0 8px 0 0;
+        background: var(--paper), var(--f);
+        color: var(--fi);
+        box-shadow: none;
+        filter: drop-shadow(0 -1px 2px rgba(60, 40, 30, 0.14)) drop-shadow(0 -4px 8px rgba(60, 40, 30, 0.06));
+        transform: none !important;
+    }
+
+    /* card-stock colours: chrome yellow, stone, butter, ochre, sage, dusty blue; the last folder is deep maroon */
+    .project-card:nth-child(6n + 2) { --f: #e3ded4; }
+    .project-card:nth-child(6n + 3) { --f: #f3d98e; }
+    .project-card:nth-child(6n + 4) { --f: #d9b766; }
+    .project-card:nth-child(6n + 5) { --f: #c5c9a6; --fi: #3d3f2c; }
+    .project-card:nth-child(6n + 6) { --f: #b7c5d3; --fi: #2f3a47; }
+    .project-card:last-child { --f: #4d171b; --fi: #f8eee6; }
+
+    .project-card .project-info {
+        display: contents;
+    }
+
+    .project-card .project-info::after {
+        display: none;
+    }
+
+    /* the tab */
+    .project-card .project-title {
+        position: absolute;
+        bottom: 100%;
+        left: var(--tab-x, 0px);
+        max-width: 78%;
+        padding: 9px 20px 7px;
+        text-wrap: balance;
+        border-radius: 16px 16px 0 0;
+        background: var(--paper), var(--f);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        color: var(--fi);
+        font: 500 0.9rem/1.25 var(--sans);
+        letter-spacing: -0.01em;
+        text-transform: lowercase;
+    }
+
+    .project-card:nth-child(5n + 2) .project-title { left: auto; right: 0; }
+    .project-card:nth-child(5n + 3) { --tab-x: 16%; }
+    .project-card:nth-child(5n + 4) .project-title { left: auto; right: 10%; }
+    .project-card:nth-child(5n + 5) { --tab-x: 22%; }
+
+
+    .project-card .card-open:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    /* closed folders show only their tab and a strip of the folder */
+    .project-card:not(.is-open) > .img-wrapper,
+    .project-card:not(.is-open) .project-description,
+    .project-card:not(.is-open) .project-actions,
+    .project-card:not(.is-open) .project-type {
+        display: none;
+    }
+
+    .project-card .project-type {
+        color: inherit;
+        font-size: 0.78rem;
+    }
+
+    .project-card.is-open {
+        padding: 14px 16px 64px;
+    }
+
+    /* the open folder's tab sits a little above the others so it reads as pulled out */
+    .project-card.is-open .project-title {
+        padding-top: 12px;
+    }
+
+    /* the picture sits in the folder like a print tucked inside */
+    .project-card > .img-wrapper {
+        order: -1;
+        aspect-ratio: 16 / 10;
+        border: 5px solid #fbf8f1;
+        border-radius: 2px;
+        box-shadow: 0 2px 6px rgba(60, 40, 30, 0.18);
+    }
+
+    .project-card .project-description {
+        display: block;
+        color: inherit;
+        opacity: 0.9;
+    }
+
+    .project-card .project-actions {
+        padding-right: 0;
+    }
+
+    .project-card .project-actions a,
+    .project-card .project-actions a:hover {
+        color: inherit;
+        border-color: currentColor;
     }
 }
 

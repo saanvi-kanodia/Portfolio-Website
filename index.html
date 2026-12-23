@@ -563,6 +563,8 @@
                     <li>Tableau</li>
                     <li>Databricks</li>
                 </ul>
+                <a href="./assets/Saanvi_Kanodia_BTech_2.pdf" class="resume-btn resume-end" target="_blank"
+                    rel="noopener noreferrer">Download Resume</a>
                 <span class="color-block block-mustard" aria-hidden="true"></span>
             </div>
         </section>
@@ -587,7 +589,7 @@
                     </div>
                     <div class="cf-field cf-wide">
                         <label for="cf-message">Message</label>
-                        <textarea id="cf-message" name="message" rows="4" maxlength="4000" placeholder="What's on your mind?" required></textarea>
+                        <textarea id="cf-message" name="message" rows="2" maxlength="4000" placeholder="What's on your mind?" required></textarea>
                     </div>
                     <button type="submit">Send message</button>
                     <p class="cf-status" role="status"></p>
@@ -711,9 +713,46 @@
             title.textContent = '';
             title.append(btn);
             card.addEventListener('click', e => {
-                if (!e.target.closest('a')) showCard(card);
+                if (e.target.closest('a')) return;
+                if (!folderView.matches) return showCard(card);
+                // Phones: no detail window; the open folder already shows everything
+                if (!card.classList.contains('is-open')) {
+                    openFolder(card);
+                } else if (e.target.closest('.project-title')) {
+                    openFolder(null);
+                }
             });
         });
+
+        // Phones: projects are a stack of folders; tapping a tab opens that folder, tapping its tab again closes it
+        const folderView = matchMedia('(max-width: 640px)');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        function openFolder(card, animate = true) {
+            const slide = animate && folderView.matches && !calm.matches;
+            const before = slide ? [...cards].map(c => c.offsetHeight) : null;
+            cards.forEach(c => {
+                c.classList.toggle('is-open', c === card);
+                c.querySelector('.card-open').setAttribute('aria-expanded', c === card);
+            });
+            if (!slide) return;
+            // Each folder eases from its old height to its new one, so the stack below glides instead of jumping
+            const ease = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
+            let last;
+            cards.forEach((c, i) => {
+                const h = c.offsetHeight;
+                if (h !== before[i]) last = c.animate({ height: [before[i] + 'px', h + 'px'] }, { duration: 520, easing: ease });
+            });
+            if (card) {
+                card.querySelectorAll('.img-wrapper, .project-type, .project-description, .project-actions').forEach((el, i) => {
+                    el.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'none'] },
+                        { duration: 420, delay: 120 + i * 50, easing: ease, fill: 'backwards' });
+                });
+                if (last) last.onfinish = () => card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+        }
+        const firstFolder = () => openFolder(visibleCards()[0], false);
+        firstFolder();
+        filters.forEach(b => b.addEventListener('click', firstFolder));
 
         document.getElementById('pd-prev').addEventListener('click', () => step(-1));
         document.getElementById('pd-next').addEventListener('click', () => step(1));
