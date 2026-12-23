@@ -1441,6 +1441,12 @@ footer {
         padding: 4px 20px;
     }
 
+    /* Phones draw the arrow as a chunky emoji, so the links go without it */
+    .project-actions a::after,
+    .contact-links a::after {
+        content: none;
+    }
+
     .block-sky {
         top: 18px;
         right: 18px;
