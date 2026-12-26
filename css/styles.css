@@ -206,7 +206,7 @@ ul {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
     gap: 24px;
-    min-height: 620px;
+    min-height: 420px;
 }
 
 .hero-defs {
@@ -251,7 +251,7 @@ ul {
 .hero-figure {
     position: relative;
     width: min(100%, 290px);
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 1;
     margin-top: 24px;
 }
 
@@ -268,7 +268,7 @@ ul {
 .hero-ph {
     position: absolute;
     inset: 0;
-    border-radius: 999px 999px 6px 6px;
+    border-radius: 50%;
     overflow: hidden;
     background: var(--line);
 }
@@ -278,8 +278,6 @@ ul {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: scale(2);
-    transform-origin: 57% 68%;
 }
 
 .hero-name {
@@ -679,6 +677,102 @@ ul {
     font: 600 0.78rem var(--hero-display);
     letter-spacing: 0.18em;
     text-transform: uppercase;
+}
+
+/* Wide screens: a short, full-width title card, with the name on one line */
+@media (min-width: 1001px) {
+    .slide-title {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .hero-c {
+        gap: 26px;
+    }
+
+    .hero-figure {
+        width: 250px;
+    }
+
+    .hero-name {
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+    }
+
+    .hero-bl {
+        gap: 20px;
+    }
+
+    .hero-vert {
+        font-size: 1.1rem;
+    }
+}
+
+/* Wide screens: the opener is the first cell of the project grid, the same size as the project card
+   beside it. The opener and the cards share one grid (the cards' own wrapper steps aside), and a grid
+   row keeps its two cells the same height. */
+@media (min-width: 1001px) {
+    .projects-part {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 3vw, 36px);
+    }
+
+    .projects-grid {
+        display: contents;
+    }
+
+    .projects-part .projects-opener {
+        gap: 18px;
+        min-width: 0;
+        min-height: 320px;
+        margin: 0;
+        padding: 26px 24px 24px 26px;
+        overflow: hidden;
+    }
+
+    .po-art {
+        top: 14px;
+        right: 14px;
+        width: clamp(104px, 28%, 165px);
+        transform: none;
+    }
+
+    .po-spine {
+        gap: 16px;
+        padding-right: 16px;
+    }
+
+    .po-vert {
+        font-size: 1rem;
+    }
+
+    .po-txt {
+        gap: 10px;
+    }
+
+    .projects-opener .part-num {
+        font-size: 3.6rem;
+    }
+
+    .po-sub {
+        font-size: 0.84rem;
+        line-height: 1.6;
+    }
+
+    .filters {
+        gap: 4px 12px;
+        margin-top: 4px;
+    }
+
+    .filter {
+        gap: 7px;
+        letter-spacing: 0.14em;
+    }
+
+    .gh {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
 }
 
 /* ---- project detail dialog ---- */
