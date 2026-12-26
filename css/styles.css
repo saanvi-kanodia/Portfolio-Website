@@ -1,6 +1,7 @@
 :root {
     --page: #e7e4dd;
     --slide: #f8f3e6;
+    --raised: #fdfaf2;
     --ink: #1e1d1b;
     --ink-soft: #625d55;
     --line: rgba(30, 29, 27, 0.1);
@@ -9,16 +10,13 @@
     --blue: #3a7bc8;
     --green: #57a64a;
     --mustard: #e3b04b;
-    --sky: #ffffff;
     --tomato: #e0563b;
-    --olive: #6f7a2e;
-    --navy: #26438c;
 
-    --sans: 'Jost', 'Futura', 'Helvetica Neue', Arial, sans-serif;
-    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+    --serif: var(--sans);
     --nav-h: 68px;
-    --hero-display: 'Josefin Sans', 'Futura', 'Century Gothic', Arial, sans-serif;
-    --hero-serif: 'Libre Caslon Text', 'Baskerville', Georgia, serif;
+    --hero-display: var(--sans);
+    --hero-serif: var(--sans);
     --slide-shadow: 0 12px 24px -12px rgba(40, 34, 24, 0.14), 0 2px 6px rgba(40, 34, 24, 0.04);
 }
 
@@ -216,17 +214,6 @@ ul {
     border-radius: 2px;
     box-shadow: var(--slide-shadow);
 }
-
-/* Little colour blocks pinned to slide corners */
-.color-block {
-    position: absolute;
-    display: block;
-    width: 26px;
-    height: 26px;
-}
-
-.block-sky { background: var(--sky); top: 30px; right: 30px; }
-.block-mustard { background: var(--mustard); right: 32px; bottom: 32px; width: 22px; height: 16px; }
 
 .caps-label {
     font-size: 0.82rem;
@@ -917,48 +904,21 @@ ul {
 }
 
 /* ============ Experience ============ */
-/* Painted splats behind the roles card, in the same torn-paint style as the hero's blue shape:
-   a sky-blue wash behind the header, a coral hill, olive trees and deep water peeking out around the card */
-#experience {
-    overflow: hidden;
-}
-
-.exp-paint {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-}
-
-.exp-paint .p-sky { fill: var(--blue); opacity: 0.85; }
-.exp-paint .p-hill { fill: var(--tomato); opacity: 0.9; }
-.exp-paint .p-tree { fill: var(--olive); }
-.exp-paint .p-water { fill: var(--navy); }
-
-#experience > *:not(.exp-paint):not(.color-block) {
-    position: relative;
-}
-
-#experience .part-sub {
-    color: var(--ink);
-}
+/* Each role is its own card, slightly lifted off the slide, with a gap between them */
 .experience-list {
-    padding: 4px 34px;
-    background: var(--slide);
-    border-radius: 2px;
-    box-shadow: 0 8px 18px -10px rgba(40, 34, 24, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
 .experience-card {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
     gap: 12px 40px;
-    padding: 28px 0;
-}
-
-.experience-card + .experience-card {
-    border-top: 1px solid var(--line);
+    padding: 28px 32px;
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 2px;
 }
 
 .experience-head h3 {
@@ -1559,15 +1519,11 @@ footer {
     }
 
     .experience-list {
-        padding: 4px 20px;
+        gap: 14px;
     }
 
-    /* keep the paint at its own proportions on narrow screens, so the dots stay fine
-       instead of being blown up behind the heading */
-    .exp-paint {
-        inset: 0 auto auto 0;
-        height: auto;
-        aspect-ratio: 3 / 2;
+    .experience-card {
+        padding: 22px 18px;
     }
 
     /* Phones draw the arrow as a chunky emoji, so the links go without it */
@@ -1576,12 +1532,6 @@ footer {
         content: none;
     }
 
-    .block-sky {
-        top: 18px;
-        right: 18px;
-        width: 18px;
-        height: 18px;
-    }
 }
 
 @media (max-width: 640px) {
@@ -1707,149 +1657,6 @@ footer {
     }
 }
 
-/* ============ Projects on phones: a stack of file folders ============ */
-/* Each project is a folder whose title is its tab. Folders overlap like a filing drawer;
-   tapping a tab opens that folder (script adds .is-open), the rest stay closed. */
-@media (max-width: 640px) {
-    /* no opener card on phones: just the word Projects on the page */
-    .projects-opener {
-        display: block;
-        margin-bottom: 18px;
-        padding: 8px 4px 0;
-        background: none;
-        box-shadow: none;
-    }
-
-    .projects-opener .po-spine,
-    .projects-opener .part-num,
-    .projects-opener .po-sub,
-    .projects-opener .filters {
-        display: none;
-    }
-
-    /* same face as the About and Experience titles */
-    .projects-opener .po-kicker {
-        font-family: var(--serif);
-        font-size: 1.9rem;
-        font-weight: 600;
-        line-height: 1.1;
-    }
-
-    .projects-grid {
-        gap: 0;
-        padding-top: 38px;
-    }
-
-    .project-card {
-        --f: #efbd4c;
-        --fi: #3f3426;
-        --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25  0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0.7 -0.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        min-height: 60px;
-        padding: 0 16px;
-        border-radius: 0 8px 0 0;
-        background: var(--paper), var(--f);
-        color: var(--fi);
-        box-shadow: none;
-        filter: drop-shadow(0 -1px 2px rgba(60, 40, 30, 0.14)) drop-shadow(0 -4px 8px rgba(60, 40, 30, 0.06));
-        transform: none !important;
-    }
-
-    /* card-stock colours: chrome yellow, stone, butter, ochre, sage, dusty blue; the last folder is deep maroon */
-    .project-card:nth-child(6n + 2) { --f: #e3ded4; }
-    .project-card:nth-child(6n + 3) { --f: #f3d98e; }
-    .project-card:nth-child(6n + 4) { --f: #d9b766; }
-    .project-card:nth-child(6n + 5) { --f: #c5c9a6; --fi: #3d3f2c; }
-    .project-card:nth-child(6n + 6) { --f: #b7c5d3; --fi: #2f3a47; }
-    .project-card:last-child { --f: #4d171b; --fi: #f8eee6; }
-
-    .project-card .project-info {
-        display: contents;
-    }
-
-    .project-card .project-info::after {
-        display: none;
-    }
-
-    /* the tab */
-    .project-card .project-title {
-        position: absolute;
-        bottom: 100%;
-        left: var(--tab-x, 0px);
-        max-width: 78%;
-        padding: 9px 20px 7px;
-        text-wrap: balance;
-        border-radius: 16px 16px 0 0;
-        background: var(--paper), var(--f);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        color: var(--fi);
-        font: 500 0.9rem/1.25 var(--sans);
-        letter-spacing: -0.01em;
-        text-transform: lowercase;
-    }
-
-    .project-card:nth-child(5n + 2) .project-title { left: auto; right: 0; }
-    .project-card:nth-child(5n + 3) { --tab-x: 16%; }
-    .project-card:nth-child(5n + 4) .project-title { left: auto; right: 10%; }
-    .project-card:nth-child(5n + 5) { --tab-x: 22%; }
-
-
-    .project-card .card-open:focus-visible {
-        outline: 2px solid currentColor;
-        outline-offset: 2px;
-    }
-
-    /* closed folders show only their tab and a strip of the folder */
-    .project-card:not(.is-open) > .img-wrapper,
-    .project-card:not(.is-open) .project-description,
-    .project-card:not(.is-open) .project-actions,
-    .project-card:not(.is-open) .project-type {
-        display: none;
-    }
-
-    .project-card .project-type {
-        color: inherit;
-        font-size: 0.78rem;
-    }
-
-    .project-card.is-open {
-        padding: 14px 16px 64px;
-    }
-
-    /* the open folder's tab sits a little above the others so it reads as pulled out */
-    .project-card.is-open .project-title {
-        padding-top: 12px;
-    }
-
-    /* the picture sits in the folder like a print tucked inside */
-    .project-card > .img-wrapper {
-        order: -1;
-        aspect-ratio: 16 / 10;
-        border: 5px solid #fbf8f1;
-        border-radius: 2px;
-        box-shadow: 0 2px 6px rgba(60, 40, 30, 0.18);
-    }
-
-    .project-card .project-description {
-        display: block;
-        color: inherit;
-        opacity: 0.9;
-    }
-
-    .project-card .project-actions {
-        padding-right: 0;
-    }
-
-    .project-card .project-actions a,
-    .project-card .project-actions a:hover {
-        color: inherit;
-        border-color: currentColor;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -1865,25 +1672,331 @@ footer {
 
 }
 
+/* ============ Projects on phones: stacking cards ============ */
+/* Each card sticks a little lower than the one before, so the next slides over it and the edges of the
+   pile stay visible. The script adds .is-stacked when the screen has room, and sets --i (place in the
+   pile), --card-h (tallest card, so they all cover each other) and --s (shrink as cards land on top).
+   Flex rather than grid: a sticky grid item cannot leave its own row. */
+.projects-grid.is-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.is-stacked .project-card {
+    position: sticky;
+    top: calc(var(--nav-h) + 12px + var(--i, 0) * 7px);
+    flex: none;
+    grid-template-rows: auto 1fr;
+    height: var(--card-h, auto);
+    scale: var(--s, 1);
+    transform-origin: top center;
+    box-shadow: 0 0 0 1px var(--line), 0 -8px 20px -8px rgba(0, 0, 0, 0.28);
+}
+
+/* ============ Light theme colours ============ */
+/* Off-white page, white cards, deep-green pills */
+[data-theme="light"] {
+    --page: #f5f6f1;
+    --slide: #ffffff;
+    --raised: #f7f8f4;
+    --ink: #1d2422;
+    --ink-soft: #5c6763;
+    --line: rgba(29, 36, 34, 0.11);
+    --pill: #25352d;
+    --pill-ink: #ffffff;
+    --slide-shadow: 0 0 0 1px rgba(29, 36, 34, 0.06), 0 18px 36px -24px rgba(29, 36, 34, 0.22);
+}
+
+[data-theme="light"] .topnav {
+    background: rgba(245, 246, 241, 0.86);
+    border-bottom-color: transparent;
+}
+
+/* ============ Shared look: round cards, pills, sentence case ============ */
+
+[data-theme] .nav-links a {
+    font-size: 0.86rem;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+/* round corners */
+[data-theme] .slide,
+[data-theme] .pd { border-radius: 28px; }
+[data-theme] .project-card { border-radius: 22px; overflow: hidden; }
+[data-theme] .experience-card { border-radius: 18px; }
+[data-theme] .collage { padding: 12px; gap: 8px; }
+[data-theme] .collage img { border-radius: 16px; }
+[data-theme] .print img { border-radius: 14px; }
+[data-theme] .project-info::after,
+[data-theme] .filter i { border-radius: 99px; }
+
+/* pills */
+[data-theme] .btn,
+[data-theme] .resume-btn,
+[data-theme] .contact-form button,
+[data-theme] .contact-mail button,
+[data-theme] .pd-bar button,
+[data-theme] .hero-sq {
+    border-radius: 99px;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+[data-theme] .btn,
+[data-theme] .contact-form button,
+[data-theme] .hero-sq {
+    padding: 11px 22px;
+    border: 1px solid var(--pill);
+    background: var(--pill);
+    color: var(--pill-ink);
+}
+
+[data-theme] .btn:hover,
+[data-theme] .contact-form button:hover,
+[data-theme] .hero-sq:hover {
+    background: none;
+    color: var(--pill);
+}
+
+[data-theme] .contact-mail button { padding: 8px 16px; border-color: var(--line); }
+[data-theme] .pd-bar button { border-color: var(--line); }
+[data-theme] .skill-pills li,
+[data-theme] .pd-info .tags li { border-radius: 99px; padding: 5px 13px; }
+
+/* quiet sentence-case type instead of spaced capitals */
+[data-theme] .project-title,
+[data-theme] .serif-title,
+[data-theme] .experience-head h3 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-transform: none;
+}
+
+[data-theme] .filter,
+[data-theme] .project-actions a,
+[data-theme] .contact-links a,
+[data-theme] .gh a,
+[data-theme] .side-rail a,
+[data-theme] .experience-date,
+[data-theme] .cf-field label,
+[data-theme] .pd-info .tags li,
+[data-theme] .caps-label {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+[data-theme] .po-vert { letter-spacing: 0; text-transform: none; }
+[data-theme] .po-sub,
+[data-theme] .project-description,
+[data-theme] .contact-sub { font-weight: 400; }
+[data-theme] .part-num { font-weight: 600; letter-spacing: -0.05em; }
+
+/* Title: portrait, name and words in the middle, project pictures wheeling over them */
+[data-theme] .slide-title {
+    --R: max(310px, calc(((min(100vw, 1312px) - 112px) / 2 - 20px) / 1.14)); /* wheel centre to picture centre */
+    --pic: calc(var(--R) * 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-height: 0;
+    padding: calc(var(--pic) + 54px) 24px 44px;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* on the plain light page the title needs no card; on the dark theme's print it does */
+[data-theme="light"] .slide-title {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+[data-theme] :is(.hero-l, .hero-bl, .hero-c, .hero-r, .hero-stack) { display: contents; }
+[data-theme] :is(.hero-mono, .hero-caps) { display: none; }
+
+[data-theme] .orbit {
+    position: absolute;
+    inset: 0;
+    display: block;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+    pointer-events: none;
+}
+
+.orbit img {
+    position: absolute;
+    left: calc(50% - var(--pic) / 2);
+    top: 24px;
+    width: var(--pic);
+    height: var(--pic);
+    border-radius: 24%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(29, 36, 34, 0.08);
+    /* spin around the wheel's centre, R below the middle of the topmost picture */
+    transform-origin: 50% calc(var(--pic) / 2 + var(--R));
+    transform: rotate(calc(var(--k) * 360deg / var(--n)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .orbit img {
+        animation: orbit 110s linear infinite;
+    }
+
+    @keyframes orbit {
+        to { transform: rotate(calc(var(--k) * 360deg / var(--n) + 360deg)); }
+    }
+}
+
+[data-theme] .hero-figure {
+    order: 1;
+    width: 148px;
+    margin: 0;
+}
+
+[data-theme] .hero-name {
+    order: 2;
+    margin-top: 20px;
+    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    font-weight: 600;
+}
+
+[data-theme] .hero-vert {
+    order: 3;
+    margin-top: 12px;
+    writing-mode: horizontal-tb;
+    font: 600 1rem/1.4 var(--sans);
+    letter-spacing: -0.015em;
+    text-transform: none;
+}
+
+[data-theme] .hero-vert br { display: none; }
+
+[data-theme] .hero-intro {
+    order: 4;
+    max-width: 50ch;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+[data-theme] .hero-sq {
+    order: 5;
+    width: auto;
+    aspect-ratio: auto;
+    margin-top: 22px;
+    text-decoration: none;
+}
+
+[data-theme] .hero-sq span { display: inline; }
+[data-theme] .hero-sq span::after { content: "  \2192"; }
+
+/* narrow screens: without a card, let the wheel run to the edges of the screen */
+@media (max-width: 1000px) {
+    [data-theme="light"] .slide-title { margin-left: -56px; margin-right: -56px; }
+}
+
+@media (max-width: 768px) {
+    [data-theme="light"] .slide-title { margin-left: -12px; margin-right: -12px; }
+    [data-theme] .slide,
+    [data-theme] .pd { border-radius: 22px; }
+    [data-theme] .nav-links a { font-size: 0.8rem; }
+    [data-theme] .hero-figure { width: 124px; }
+
+    /* only the top of the arch shows here; without this its far side peeks out below the button */
+    [data-theme] .orbit {
+        -webkit-mask-image: linear-gradient(#000 45%, transparent 62%);
+        mask-image: linear-gradient(#000 45%, transparent 62%);
+    }
+}
+
+@media (max-width: 400px) {
+    [data-theme] .nav-links a { font-size: 0.74rem; }
+}
+
+/* ============ Pixel flowers ============ */
+/* A few cuttings of one print, each growing out of an edge. The art is 84 pixels wide, so widths are
+   multiples of 84 and every pixel stays an even square. */
+.flower {
+    position: absolute;
+    display: block;
+    width: 168px;
+    height: auto;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+.f-experience { top: 0; right: 40px; width: 252px; transform: scaleY(-1); }
+.f-about { right: 0; bottom: 0; }
+
+.f-end {
+    position: static;
+    width: 252px;
+    margin: 36px auto 0;
+}
+
+footer { padding-bottom: 0; }
+
+#experience { overflow: hidden; }
+#experience > :not(.flower) { position: relative; }
+
+/* flowers are light theme only */
+[data-theme="dark"] .flower { display: none; }
+[data-theme="dark"] footer { padding-bottom: 48px; }
+
+/* room under the skill pills for the About flower */
+@media (min-width: 769px) {
+    [data-theme="light"] #about .split-text { padding-bottom: 144px; }
+}
+
+@media (max-width: 1000px) {
+    .f-experience { right: 0; width: 168px; }
+}
+
+@media (max-width: 768px) {
+    .f-about { width: 84px; }
+    .f-end { width: 168px; }
+}
+
+@media (max-width: 360px) {
+    .f-experience { width: 84px; }
+}
+
 /* ============ Dark theme ============ */
 /* Black cards on the star print. The attribute is set by the script in <head>. */
 [data-theme="dark"] {
     color-scheme: dark;
     --page: #1b181a;
     --slide: #151315;
+    --raised: #1f1c1f;
+    --pill: #f4efe4;
+    --pill-ink: #151315;
     --ink: #f4efe4;
     --ink-soft: #bab3a8;
     --line: rgba(244, 239, 228, 0.18);
     --blue: #5e9ce6;
     --green: #6cbd5f;
     --tomato: #ee7259;
-    --navy: #3d5fc0;
     --slide-shadow: 0 0 0 1px rgba(244, 239, 228, 0.08), 0 14px 30px -12px rgba(0, 0, 0, 0.7);
 }
 
 /* the tile is the star print mirrored both ways, so it repeats without seams */
 [data-theme="dark"] body {
     background: var(--page) url("../assets/images/star-pattern.jpg") center top / 1200px auto;
+}
+
+/* frosted title card: the print shows through, blurred and dimmed enough for the text */
+[data-theme="dark"] .slide-title {
+    background: rgba(21, 19, 21, 0.7);
+    -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    backdrop-filter: blur(26px) saturate(1.5);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 30px -12px rgba(0, 0, 0, 0.6);
 }
 
 [data-theme="dark"] .topnav {
@@ -1902,12 +2015,14 @@ footer {
 [data-theme="dark"] .side-rail a,
 [data-theme="dark"] .gh a,
 [data-theme="dark"] footer p {
+    border: 0;
+    border-radius: 99px;
     background: var(--slide);
     color: var(--ink);
 }
 
-[data-theme="dark"] .side-rail a { padding: 10px 5px; }
-[data-theme="dark"] .gh a { padding: 9px 14px 7px; }
+[data-theme="dark"] .side-rail a { padding: 14px 6px; }
+[data-theme="dark"] .gh a { padding: 9px 18px; }
 
 [data-theme="dark"] footer p {
     display: inline-block;
@@ -1917,14 +2032,6 @@ footer {
 @media (max-width: 768px) {
     .theme-toggle {
         margin: 0 -8px 0 6px;
-    }
-}
-
-@media (max-width: 640px) {
-    [data-theme="dark"] .projects-opener .po-kicker {
-        align-self: flex-start;
-        padding: 6px 14px 9px;
-        background: var(--slide);
     }
 }
 

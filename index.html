@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300..700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;700&family=Libre+Caslon+Text&family=Manrope:wght@700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap"
         rel="stylesheet">
 
     <!-- FontAwesome for Social Icons -->
@@ -78,6 +78,9 @@
 
         <!-- Title slide -->
         <section class="slide slide-title" id="top">
+            <!-- a slow wheel of project pictures, filled in by the script -->
+            <div class="orbit" id="orbit" aria-hidden="true"></div>
+
             <div class="hero-l">
                 <div class="hero-bl">
                     <p class="hero-intro">B.Tech Computer Science (Data Science) student at MPSTME, NMIMS in Mumbai.
@@ -100,8 +103,8 @@
             <div class="hero-r">
                 <span class="hero-mono" aria-hidden="true">S</span>
                 <div class="hero-stack">
-                    <p class="hero-vert">Open to data science,<br>ML and AI roles</p>
-                    <a class="hero-sq" href="#contact" aria-label="Get in touch"></a>
+                    <p class="hero-vert">Open to data science, <br>ML and AI roles</p>
+                    <a class="hero-sq" href="#contact" aria-label="Get in touch"><span>Get in touch</span></a>
                 </div>
             </div>
         </section>
@@ -427,34 +430,7 @@
 
         <!-- Part 02: experience -->
         <section class="slide" id="experience">
-            <svg class="exp-paint" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <!-- torn paint edges, then stippled into dots like the landscape print: dense in the middle of
-                     each shape, thinning out towards its edges -->
-                <filter id="exp-paint-edge" x="-10%" y="-10%" width="120%" height="120%">
-                    <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="11" result="warp" />
-                    <feDisplacementMap in="SourceGraphic" in2="warp" scale="44" result="shape" />
-                    <feGaussianBlur in="shape" stdDeviation="16" result="soft" />
-                    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="1" seed="2" result="grain" />
-                    <feColorMatrix in="grain" result="grainA"
-                        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1" />
-                    <feComposite in="soft" in2="grainA" operator="arithmetic" k1="0" k2="1" k3="-1" k4="0.32" result="mix" />
-                    <feComponentTransfer in="mix" result="mask">
-                        <feFuncA type="discrete" tableValues="0 1" />
-                    </feComponentTransfer>
-                    <feComposite in="shape" in2="mask" operator="in" />
-                </filter>
-                <g filter="url(#exp-paint-edge)">
-                    <path class="p-sky"
-                        d="M-20 -20h760c40 60 10 120-40 150-70 40-160 20-250 60-90 40-170 90-280 70-90-16-150-60-190-40z" />
-                    <path class="p-hill"
-                        d="M1220 190c-60-30-140-20-190 30-40 40-60 110-40 170 20 70 90 120 160 130l70 6z" />
-                    <path class="p-tree"
-                        d="M-20 560c50-30 120-40 170-10 40-40 110-40 150 0 50-10 100 20 110 70 10 60-20 120-60 200H-20z" />
-                    <path class="p-water"
-                        d="M560 820c20-70 90-110 170-110 70 0 120-40 200-40 90 0 170 30 290 10v140z" />
-                </g>
-            </svg>
-            <span class="color-block block-sky" aria-hidden="true"></span>
+            <img class="flower f-experience" src="./assets/images/pixel-flowers.png" alt="" aria-hidden="true" loading="lazy">
             <header class="part-head">
                 <p class="part-num"><span>Part.</span>02</p>
                 <div>
@@ -573,7 +549,7 @@
                 </ul>
                 <a href="./assets/Saanvi_Kanodia_BTech_2.pdf" class="resume-btn resume-end" target="_blank"
                     rel="noopener noreferrer">Download Resume</a>
-                <span class="color-block block-mustard" aria-hidden="true"></span>
+                <img class="flower f-about" src="./assets/images/pixel-flowers.png" alt="" aria-hidden="true" loading="lazy">
             </div>
         </section>
 
@@ -627,6 +603,7 @@
 
     <footer>
         <p>Thanks for visiting, hope you enjoyed my work!</p>
+        <img class="flower f-end" src="./assets/images/pixel-flowers.png" alt="" aria-hidden="true" loading="lazy">
     </footer>
 
     <script>
@@ -648,6 +625,22 @@
             try { saved = localStorage.getItem('theme'); } catch (err) { }
             if (!saved) setTheme(e.matches ? 'dark' : 'light');
         });
+
+        // The wheel of project pictures around the name
+        (() => {
+            const pics = ['wall-defect', 'microplastics-turtle', 'attrition-paper', 'ecommerce-agent', 'netflix-wall', 'fitcheck-app', 'us-houses', 'fmcg-brands', 'hypothesis-testing', 'variance-analysis', 'pdf-editor'];
+            const wheel = document.getElementById('orbit');
+            const all = [...pics, ...pics];
+            wheel.style.setProperty('--n', all.length);
+            all.forEach((name, k) => {
+                const im = new Image();
+                im.loading = 'lazy';
+                im.alt = '';
+                im.style.setProperty('--k', k);
+                im.src = './assets/images/orbit/' + name + '.jpg';
+                wheel.append(im);
+            });
+        })();
 
         const grid = document.querySelector('.projects-grid');
         const cards = document.querySelectorAll('.project-card');
@@ -740,45 +733,63 @@
             title.append(btn);
             card.addEventListener('click', e => {
                 if (e.target.closest('a')) return;
-                if (!folderView.matches) return showCard(card);
-                // Phones: no detail window; the open folder already shows everything
-                if (!card.classList.contains('is-open')) {
-                    openFolder(card);
-                } else if (e.target.closest('.project-title')) {
-                    openFolder(null);
-                }
+                showCard(card);
             });
         });
 
-        // Phones: projects are a stack of folders; tapping a tab opens that folder, tapping its tab again closes it
-        const folderView = matchMedia('(max-width: 640px)');
-        const calm = matchMedia('(prefers-reduced-motion: reduce)');
-        function openFolder(card, animate = true) {
-            const slide = animate && folderView.matches && !calm.matches;
-            const before = slide ? [...cards].map(c => c.offsetHeight) : null;
-            cards.forEach(c => {
-                c.classList.toggle('is-open', c === card);
-                c.querySelector('.card-open').setAttribute('aria-expanded', c === card);
-            });
-            if (!slide) return;
-            // Each folder eases from its old height to its new one, so the stack below glides instead of jumping
-            const ease = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
-            let last;
-            cards.forEach((c, i) => {
-                const h = c.offsetHeight;
-                if (h !== before[i]) last = c.animate({ height: [before[i] + 'px', h + 'px'] }, { duration: 520, easing: ease });
-            });
-            if (card) {
-                card.querySelectorAll('.img-wrapper, .project-type, .project-description, .project-actions').forEach((el, i) => {
-                    el.animate({ opacity: [0, 1], transform: ['translateY(10px)', 'none'] },
-                        { duration: 420, delay: 120 + i * 50, easing: ease, fill: 'backwards' });
-                });
-                if (last) last.onfinish = () => card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        // Phones: project cards pile up as you scroll (styles under "stacking cards")
+        (() => {
+            const wanted = matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
+            let pile = [], tops = [], cardH = 0, queued = false;
+
+            function paint() {
+                queued = false;
+                let above = 0; // how many cards have landed on this one, counting part-way ones
+                const y = pile.map(c => c.getBoundingClientRect().top);
+                for (let i = pile.length - 1; i >= 0; i--) {
+                    pile[i].style.setProperty('--s', (1 - 0.022 * Math.min(above, 6)).toFixed(4));
+                    above += Math.min(1, Math.max(0, 1 - (y[i] - tops[i]) / cardH));
+                }
             }
-        }
-        const firstFolder = () => openFolder(visibleCards()[0], false);
-        firstFolder();
-        filters.forEach(b => b.addEventListener('click', firstFolder));
+
+            function layout() {
+                grid.classList.remove('is-stacked');
+                cards.forEach(c => ['--i', '--s'].forEach(v => c.style.removeProperty(v)));
+                grid.style.removeProperty('--card-h');
+                pile = [];
+                if (!wanted.matches) return;
+                const list = visibleCards();
+                cardH = Math.ceil(Math.max(...list.map(c => c.offsetHeight)));
+                list.forEach((c, i) => c.style.setProperty('--i', i));
+                grid.style.setProperty('--card-h', cardH + 'px');
+                grid.classList.add('is-stacked');
+                const t = list.map(c => parseFloat(getComputedStyle(c).top));
+                // Too short a screen (a phone on its side) would hide the bottom of the last cards: plain list instead
+                if (t[t.length - 1] + cardH > document.documentElement.clientHeight - 8) {
+                    grid.classList.remove('is-stacked');
+                    return;
+                }
+                pile = list;
+                tops = t;
+                paint();
+            }
+
+            layout();
+            document.fonts.ready.then(layout);
+            let w = innerWidth;
+            // Phone browsers fire resize as the address bar hides; only a new width or a big height change matters
+            let h = innerHeight;
+            addEventListener('resize', () => {
+                if (innerWidth === w && Math.abs(innerHeight - h) < 120) return;
+                w = innerWidth;
+                h = innerHeight;
+                layout();
+            });
+            filters.forEach(b => b.addEventListener('click', layout));
+            addEventListener('scroll', () => {
+                if (pile.length && !queued) { queued = true; requestAnimationFrame(paint); }
+            }, { passive: true });
+        })();
 
         document.getElementById('pd-prev').addEventListener('click', () => step(-1));
         document.getElementById('pd-next').addEventListener('click', () => step(1));
