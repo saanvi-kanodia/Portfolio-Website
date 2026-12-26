@@ -262,27 +262,8 @@ ul {
     gap: 34px;
 }
 
-.hero-figure {
-    position: relative;
-    width: min(100%, 290px);
-    aspect-ratio: 1;
-    margin-top: 24px;
-}
 
-.hero-ph {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--line);
-}
 
-.hero-ph img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
 
 .hero-name {
     font: 700 clamp(2rem, 10vw, 3.6rem)/1.1 'Manrope', 'Helvetica Neue', Arial, sans-serif;
@@ -341,7 +322,7 @@ ul {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .hero-ph {
+    .hero-face {
         animation: hero-rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 
@@ -690,9 +671,6 @@ ul {
         gap: 16px;
     }
 
-    .hero-figure {
-        width: 236px;
-    }
 
     .hero-name {
         font-size: clamp(2.5rem, 4vw, 3.6rem);
@@ -1694,11 +1672,6 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .hero-figure {
-        width: min(78%, 290px);
-        margin-left: auto;
-        margin-right: auto;
-    }
 
 }
 
@@ -1876,17 +1849,27 @@ footer {
     }
 }
 
-[data-theme] .hero-figure {
-    order: 1;
-    width: 148px;
-    margin: 0;
-}
 
 [data-theme] .hero-name {
     order: 2;
-    margin-top: 20px;
-    font-size: clamp(2.3rem, 5vw, 3.7rem);
+    margin-top: calc(var(--R) * 0.17);
+    /* sized to the inside of the arch, so the name never touches the pictures */
+    font-size: min(8.4vw, calc(var(--R) * 0.135));
     font-weight: 600;
+    white-space: nowrap;
+}
+
+/* the portrait sits in the name, shaped like a piece of the wheel */
+.hero-face {
+    display: inline-block;
+    width: 1.22em;
+    height: 1.22em;
+    margin: 0 0.02em;
+    border-radius: 26%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    vertical-align: -0.3em;
+    rotate: -6deg;
 }
 
 [data-theme] .hero-vert {
@@ -1930,7 +1913,6 @@ footer {
     [data-theme] .slide,
     [data-theme] .pd { border-radius: 22px; }
     [data-theme] .nav-links a { font-size: 0.8rem; }
-    [data-theme] .hero-figure { width: 124px; }
 
     /* only the top of the arch shows here; without this its far side peeks out below the button */
     [data-theme] .orbit {
