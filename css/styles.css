@@ -475,6 +475,7 @@ ul {
 .filter[data-filter="ml"] i { background: var(--blue); }
 .filter[data-filter="research"] i { background: var(--green); }
 .filter[data-filter="analytics"] i { background: var(--mustard); }
+.filter[data-filter="apps"] i { background: var(--tomato); }
 
 .filter sup {
     position: relative;
@@ -567,6 +568,7 @@ ul {
 
 .project-card[data-category^="research"] .project-info::after { background: var(--green); }
 .project-card[data-category^="analytics"] .project-info::after { background: var(--mustard); }
+.project-card[data-category^="apps"] .project-info::after { background: var(--tomato); }
 
 .project-type {
     font: 400 0.82rem/1.3 var(--hero-serif);
@@ -598,6 +600,11 @@ ul {
     color: var(--ink-soft);
 }
 
+/* App cards show no description; the write-up is still in the opened view */
+.project-card[data-category~="apps"] .project-description {
+    display: none;
+}
+
 /* tags show in the detail view only */
 .project-card .tags {
     display: none;
@@ -621,10 +628,6 @@ ul {
     letter-spacing: 0.14em;
 }
 
-.project-actions a i {
-    display: none;
-}
-
 .project-actions a::after {
     content: " \2197";
 }
@@ -632,6 +635,59 @@ ul {
 .project-actions a:hover {
     color: var(--blue);
     border-color: var(--blue);
+}
+
+/* App cards: the screenshot takes most of the card and the words sit in a narrow strip beside it, with
+   the live link as a button, so an app looks different from a paper or a report at a glance */
+.project-card[data-category~="apps"] .project-actions a:last-child {
+    padding: 7px 13px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--pill, var(--ink));
+    color: var(--pill-ink, var(--slide));
+}
+
+.project-card[data-category~="apps"] .project-actions a:last-child:hover {
+    background: var(--blue);
+    color: #fff;
+}
+
+@media (min-width: 641px) {
+    .project-card[data-category~="apps"] {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .project-card[data-category~="apps"] .project-info {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* The button first, the code link under it beside the colour block */
+    .project-card[data-category~="apps"] .project-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-right: 0;
+    }
+
+    .project-card[data-category~="apps"] .project-actions a:last-child {
+        order: -1;
+    }
+
+    /* A card with only the button keeps the colour block clear of it */
+    .project-card[data-category~="apps"] .project-actions a:only-child {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 640px) {
+    .project-card[data-category~="apps"] .img-wrapper {
+        aspect-ratio: 3 / 2;
+    }
+
+    .project-card[data-category~="apps"] .project-actions {
+        align-items: center;
+    }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -1806,8 +1862,8 @@ footer {
     text-align: center;
 }
 
-/* on the plain light page the title needs no card; on the dark theme's print it does */
-[data-theme="light"] .slide-title {
+/* the page is plain in both themes, so the title sits straight on it with no card */
+[data-theme] .slide-title {
     background: none;
     border-radius: 0;
     box-shadow: none;
@@ -1905,11 +1961,11 @@ footer {
 
 /* narrow screens: without a card, let the wheel run to the edges of the screen */
 @media (max-width: 1000px) {
-    [data-theme="light"] .slide-title { margin-left: -56px; margin-right: -56px; }
+    [data-theme] .slide-title { margin-left: -56px; margin-right: -56px; }
 }
 
 @media (max-width: 768px) {
-    [data-theme="light"] .slide-title { margin-left: -12px; margin-right: -12px; }
+    [data-theme] .slide-title { margin-left: -12px; margin-right: -12px; }
     [data-theme] .slide,
     [data-theme] .pd { border-radius: 22px; }
     [data-theme] .nav-links a { font-size: 0.8rem; }
@@ -1926,10 +1982,10 @@ footer {
 }
 
 /* ============ Dark theme ============ */
-/* Black cards on the star print. The attribute is set by the script in <head>. */
+/* Black cards on a plain dark page. The attribute is set by the script in <head>. */
 [data-theme="dark"] {
     color-scheme: dark;
-    --page: #1b181a;
+    --page: #151315; /* the same colour as the top bar */
     --slide: #151315;
     --raised: #1f1c1f;
     --pill: #f4efe4;
@@ -1943,17 +1999,9 @@ footer {
     --slide-shadow: 0 0 0 1px rgba(244, 239, 228, 0.08), 0 14px 30px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* the tile is the star print mirrored both ways, so it repeats without seams */
+/* plain dark page, no picture behind the cards */
 [data-theme="dark"] body {
-    background: var(--page) url("../assets/images/star-pattern.jpg") center top / 1200px auto;
-}
-
-/* frosted title card: the print shows through, blurred and dimmed enough for the text */
-[data-theme="dark"] .slide-title {
-    background: rgba(21, 19, 21, 0.7);
-    -webkit-backdrop-filter: blur(26px) saturate(1.5);
-    backdrop-filter: blur(26px) saturate(1.5);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+    background: var(--page);
 }
 
 [data-theme="dark"] .topnav {

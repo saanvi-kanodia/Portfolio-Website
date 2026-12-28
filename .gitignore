@@ -1,1 +1,6 @@
 .DS_Store
+
+# Working files that are not part of the site
+WhatsApp*
+banner/
+stories/

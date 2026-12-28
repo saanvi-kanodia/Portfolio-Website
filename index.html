@@ -8,6 +8,8 @@
     <meta name="description"
         content="Saanvi Kanodia - Data Science student at MPSTME, NMIMS and former PwC Data Engineering intern. Projects in machine learning, agentic AI and analytics.">
 
+    <link rel="canonical" href="https://portfolio-website-theta-lilac.vercel.app/">
+
     <!-- Link previews (LinkedIn, WhatsApp, etc.) -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Saanvi Kanodia - Data Science Portfolio">
@@ -19,6 +21,29 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Saanvi Kanodia, data science, ML and AI">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://portfolio-website-theta-lilac.vercel.app/assets/images/link-preview.jpg">
+
+    <!-- Tells search engines who this page is about -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Saanvi Kanodia",
+        "url": "https://portfolio-website-theta-lilac.vercel.app/",
+        "image": "https://portfolio-website-theta-lilac.vercel.app/assets/images/about-portrait.jpg",
+        "description": "Data Science student at MPSTME, NMIMS and former PwC Data Engineering intern. Projects in machine learning, agentic AI and analytics.",
+        "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "MPSTME, NMIMS",
+            "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" }
+        },
+        "knowsAbout": ["Data science", "Machine learning", "Agentic AI", "Computer vision", "Data analytics"],
+        "sameAs": [
+            "https://www.linkedin.com/in/saanvi-kanodia/",
+            "https://github.com/saanvi-kanodia"
+        ]
+    }
+    </script>
 
     <link rel="icon"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M18 4a14 14 0 0 0 0 28z' fill='%232a2220'/%3E%3Cpath d='M22 8a14 14 0 0 1 0 28z' fill='%232a2220'/%3E%3C/svg%3E">
@@ -29,9 +54,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap"
         rel="stylesheet">
-
-    <!-- FontAwesome for Social Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Theme: the visitor's saved choice, otherwise their device setting. Runs before the page is drawn, so it never flashes. -->
     <script>
@@ -60,7 +82,7 @@
             <a href="#contact">Contact</a>
         </div>
         <div class="nav-cta">
-            <a href="./assets/Saanvi_Kanodia_BTech_2.pdf" class="btn btn-outline" target="_blank"
+            <a href="./assets/Saanvi_Kanodia_BTech_5.pdf" class="btn btn-outline" target="_blank"
                 rel="noopener noreferrer">Resume</a>
         </div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
@@ -91,7 +113,7 @@
             </div>
 
             <div class="hero-c">
-                <h1 class="hero-name">Saanvi <img class="hero-face" src="./assets/images/saanvi-cafe.jpg" alt=""> Kanodia</h1>
+                <h1 class="hero-name">Saanvi <img class="hero-face" src="./assets/images/saanvi-cafe.jpg" alt="" width="758" height="758" fetchpriority="high"> Kanodia</h1>
             </div>
 
             <div class="hero-r">
@@ -134,13 +156,14 @@
                 <div class="po-txt">
                     <p class="part-num"><span>Part.</span>01</p>
                     <h2 class="po-kicker">Projects</h2>
-                    <p class="po-sub">Research, machine learning and analytics work, with the code, papers and
+                    <p class="po-sub">Research, machine learning, analytics and apps, with the code, papers and
                         reports behind each one. The colour block on each card marks its field. Open a card for the
                         full write-up.</p>
                     <div class="filters" role="group" aria-label="Filter projects">
                         <button class="filter is-active" data-filter="all" aria-pressed="true"><i></i>All</button>
-                        <button class="filter" data-filter="ml" aria-pressed="false"><i></i>ML &amp; AI</button>
+                        <button class="filter" data-filter="apps" aria-pressed="false"><i></i>Apps</button>
                         <button class="filter" data-filter="research" aria-pressed="false"><i></i>Research</button>
+                        <button class="filter" data-filter="ml" aria-pressed="false"><i></i>ML &amp; AI</button>
                         <button class="filter" data-filter="analytics" aria-pressed="false"><i></i>Analytics</button>
                     </div>
                 </div>
@@ -148,109 +171,10 @@
 
             <div class="projects-grid">
 
-                <article class="project-card contain-image" data-category="ml research">
-                    <div class="img-wrapper dark">
-                        <img src="./assets/images/wall-defect.jpeg" alt="Wall defect images with segmentation masks and results"
-                            loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Computer Vision &middot; Paper</span>
-                        <h3 class="project-title">Building Defect Classification</h3>
-                        <p class="project-description">Hybrid pipeline that combines a fine-tuned MobileNetV2 with
-                            HSV/CLAHE preprocessing and classical image features to detect damp, mould, cracks, spalling
-                            and peeling. Reached 89% test accuracy, against 79% for an XGBoost baseline.</p>
-                        <ul class="tags">
-                        <li>Python</li>
-                        <li>CNN</li>
-                        <li>MobileNetV2</li>
-                        <li>XGBoost</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/saanvi-kanodia/Building_defect_clasification" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                            <a href="./assets/papers/building-defect-classification.pdf" target="_blank" rel="noopener noreferrer"><i
-                                    class="fas fa-file-lines"></i> Paper</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="ml research">
+                <article class="project-card" data-category="ml apps">
                     <div class="img-wrapper">
-                        <img style="object-position: 58% center;" src="./assets/images/microplastics-turtle.jpg"
-                            alt="Sea turtle swimming among plastic bags and debris underwater" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Independent Research</span>
-                        <h3 class="project-title">Marine Microplastic Hotspots</h3>
-                        <p class="project-description">Graph neural networks that fuse NOAA samples with NASA satellite data to flag microplastic
-                            hotspots, reaching F1 0.33 on an unseen region where Random Forest scored 0.</p>
-                        <ul class="tags">
-                        <li>GNN</li>
-                        <li>PyTorch Geometric</li>
-                        <li>Geospatial</li>
-                        <li>Satellite data</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="./assets/papers/predicting-marine-microplastics.pdf" target="_blank" rel="noopener noreferrer"><i
-                                    class="fas fa-file-lines"></i> Paper</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="research analytics">
-                    <div class="img-wrapper">
-                        <img src="./assets/images/attrition-paper.jpg" alt="Illustration of a manager and a young employee with different views on why employees leave" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Management Analytics &middot; Paper</span>
-                        <h3 class="project-title">Half Right: Managers and Early-Career Attrition</h3>
-                        <p class="project-description">Mixed-methods pilot comparing senior manager interviews with a
-                            38-person survey. Managerial quality predicted attrition risk (AUC 0.85); workload did not
-                            differ by age, contrary to the "Gen Z" explanation managers gave.</p>
-                        <ul class="tags">
-                        <li>PCA</li>
-                        <li>Logistic regression</li>
-                        <li>Python</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/saanvi-kanodia/half-right-early-career-attrition" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                            <a href="./assets/papers/half-right-early-career-attrition.pdf"
-                                target="_blank" rel="noopener noreferrer"><i class="fas fa-file-lines"></i> Paper</a>
-                            <a href="./assets/papers/half-right-presentation.pdf"
-                                target="_blank" rel="noopener noreferrer"><i class="fas fa-person-chalkboard"></i> Slides</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card contain-image" data-category="ml">
-                    <div class="img-wrapper" style="background: #f8f3e6;">
-                        <img src="./assets/images/ecommerce-agent.png" alt="Flow of the agentic support system: tickets are classified and clustered, four agents diagnose them, and replies are sent automatically or routed to human review"
-                            loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Agentic AI</span>
-                        <h3 class="project-title">E-commerce Support Agents</h3>
-                        <p class="project-description">Hybrid ML and multi-agent system for e-commerce migration
-                            incidents. Investigator, Researcher, Analyst and Responder agents use clustering, semantic
-                            search and RAG, with confidence-based routing and human review.</p>
-                        <ul class="tags">
-                        <li>LangChain</li>
-                        <li>LangGraph</li>
-                        <li>RAG</li>
-                        <li>Streamlit</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/saanvi-kanodia/B076_CC_AgenticAI" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="ml">
-                    <div class="img-wrapper">
-                        <img style="object-position: center top;" src="./assets/images/fitcheck-app.png" alt="FitCheck web app: choose one of nine fitness tests and upload a video"
-                            loading="lazy">
+                        <img style="object-position: left top;" src="./assets/images/fitcheck-app.webp" alt="FitCheck web app: choose one of nine fitness tests and upload a video"
+                            loading="lazy" width="1600" height="1061">
                     </div>
                     <div class="project-info">
                         <span class="project-type">Computer Vision &middot; App</span>
@@ -266,103 +190,16 @@
                         </ul>
                         <div class="project-actions">
                             <a href="https://github.com/saanvi-kanodia/FitCheck" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                                rel="noopener noreferrer">Code</a>
                             <a href="https://fitcheck-anue.onrender.com" target="_blank"
-                                rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Try FitCheck</a>
+                                rel="noopener noreferrer">Try FitCheck</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="analytics">
-                    <div class="img-wrapper dark">
-                        <img style="object-position: 45% center;" src="./assets/images/netflix-wall.jpg"
-                            alt="Wall of Netflix show and film posters" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Business Analytics</span>
-                        <h3 class="project-title">Netflix Content Strategy</h3>
-                        <p class="project-description">Team case study on how creative, language and format choices
-                            predict audience ratings and guide content investment.</p>
-                        <ul class="tags">
-                        <li>Market analysis</li>
-                        <li>Data visualisation</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="./netflix-content-analysis.html"
-                                target="_blank" rel="noopener noreferrer"><i
-                                    class="fas fa-arrow-up-right-from-square"></i> Case study</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="analytics">
+                <article class="project-card" data-category="apps analytics">
                     <div class="img-wrapper">
-                        <img style="object-position: center;" src="./assets/images/us-houses.jpg"
-                            alt="Aerial view of a suburban US neighbourhood of brick houses at sunset" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Time Series</span>
-                        <h3 class="project-title">US House Value Forecast</h3>
-                        <p class="project-description">Forecasting US house values with Holt's linear trend model,
-                            with a report on the method and results.</p>
-                        <ul class="tags">
-                        <li>Holt's method</li>
-                        <li>Forecasting</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="https://github.com/saanvi-kanodia/House-Value-Prediction" target="_blank"
-                                rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
-                            <a href="./assets/reports/holts-trend-forecast.pdf" target="_blank" rel="noopener noreferrer"><i
-                                    class="fas fa-file-lines"></i> Report</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="analytics">
-                    <div class="img-wrapper">
-                        <img style="object-position: center;" src="./assets/images/fmcg-brands.jpg"
-                            alt="Grid of Indian FMCG brand logos, including Aashirvaad, Sunfeast, Bingo and Savlon" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Financial Analytics</span>
-                        <h3 class="project-title">FMCG Ratio Analysis</h3>
-                        <p class="project-description">Liquidity, profitability and solvency comparison of India's top
-                            four FMCG companies, with an interactive dashboard.</p>
-                        <ul class="tags">
-                        <li>Power BI</li>
-                        <li>Excel</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="./assets/reports/fmcg-top4-analysis-dashboard.pdf" target="_blank"
-                                rel="noopener noreferrer"><i class="fas fa-file-lines"></i> Report</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="analytics">
-                    <div class="img-wrapper">
-                        <img src="./assets/images/hypothesis-testing.jpg" alt="Shark emerging from the water" loading="lazy">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-type">Statistics</span>
-                        <h3 class="project-title">Shark Attack Hypothesis Testing</h3>
-                        <p class="project-description">Tested whether white sharks cause over 35% of shark attacks. They caused 36.2% of 2,049
-                            cases, but a z-test (p = 0.13) found this not significant.</p>
-                        <ul class="tags">
-                        <li>Hypothesis testing</li>
-                        <li>Z-test</li>
-                        <li>Data cleaning</li>
-                        </ul>
-                        <div class="project-actions">
-                            <a href="./assets/reports/hypothesis-testing.pdf" target="_blank" rel="noopener noreferrer"><i
-                                    class="fas fa-file-lines"></i> Report</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card" data-category="analytics">
-                    <div class="img-wrapper">
-                        <img src="./assets/images/variance-analysis.jpg" alt="Variance Analysis Tool home page with a factory floor photo, the headline Find where production gains or loses money, and calculator cards" loading="lazy">
+                        <img style="object-position: left top;" src="./assets/images/variance-analysis.jpg" alt="Variance Analysis Tool home page with a factory floor photo, the headline Find where production gains or loses money, and calculator cards" loading="lazy" width="1280" height="800">
                     </div>
                     <div class="project-info">
                         <span class="project-type">Web Tool</span>
@@ -376,16 +213,16 @@
                         </ul>
                         <div class="project-actions">
                             <a href="https://accounts-variance-analysis.vercel.app/index.html" target="_blank"
-                                rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Live
+                                rel="noopener noreferrer">Live
                                 demo</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="tools">
+                <article class="project-card" data-category="apps">
                     <div class="img-wrapper">
-                        <img style="object-position: center top;" src="./assets/images/pdf-editor.png" alt="PDF editor with a research brief open, marked up with highlights, an underline, a circled figure, a box, ticks, added text, a sticky note, an inserted image and a signature"
-                            loading="lazy">
+                        <img style="object-position: left top;" src="./assets/images/pdf-editor.webp" alt="PDF editor with a research brief open, marked up with highlights, an underline, a circled figure, a box, ticks, added text, a sticky note, an inserted image and a signature"
+                            loading="lazy" width="1600" height="1066">
                     </div>
                     <div class="project-info">
                         <span class="project-type">Web Tool</span>
@@ -399,7 +236,214 @@
                         </ul>
                         <div class="project-actions">
                             <a href="https://pdfeditor-jet.vercel.app/" target="_blank"
-                                rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square"></i> Open app</a>
+                                rel="noopener noreferrer">Open app</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="apps">
+                    <div class="img-wrapper dark">
+                        <img style="object-position: left top;" src="./assets/images/notedown.jpg" alt="NoteDown in its Space theme: a sidebar of notebooks and pages beside a page titled Weekend plan with a checklist, over a photo of the space station above Earth"
+                            loading="lazy" width="1600" height="1067">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Web App</span>
+                        <h3 class="project-title">NoteDown</h3>
+                        <p class="project-description">Notes app that runs in the browser, with notebooks, a block
+                            editor, handwriting on the page, sticky notes, search and photo themes. Notes are stored
+                            on the device, with no account or server.</p>
+                        <ul class="tags">
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>TipTap</li>
+                        <li>IndexedDB</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/saanvi-kanodia/notedown" target="_blank"
+                                rel="noopener noreferrer">Code</a>
+                            <a href="https://notedown-alpha.vercel.app/" target="_blank"
+                                rel="noopener noreferrer">Open app</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card contain-image" data-category="ml research">
+                    <div class="img-wrapper dark">
+                        <img src="./assets/images/wall-defect.jpeg" alt="Wall defect images with segmentation masks and results"
+                            loading="lazy" width="1600" height="1046">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Computer Vision &middot; Paper</span>
+                        <h3 class="project-title">Building Defect Classification</h3>
+                        <p class="project-description">Hybrid pipeline that combines a fine-tuned MobileNetV2 with
+                            HSV/CLAHE preprocessing and classical image features to detect damp, mould, cracks, spalling
+                            and peeling. Reached 89% test accuracy, against 79% for an XGBoost baseline.</p>
+                        <ul class="tags">
+                        <li>Python</li>
+                        <li>CNN</li>
+                        <li>MobileNetV2</li>
+                        <li>XGBoost</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/saanvi-kanodia/Building_defect_clasification" target="_blank"
+                                rel="noopener noreferrer">Code</a>
+                            <a href="./assets/papers/building-defect-classification.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="ml research">
+                    <div class="img-wrapper">
+                        <img style="object-position: 58% center;" src="./assets/images/microplastics-turtle.jpg"
+                            alt="Sea turtle swimming among plastic bags and debris underwater" loading="lazy" width="1140" height="640">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Independent Research</span>
+                        <h3 class="project-title">Marine Microplastic Hotspots</h3>
+                        <p class="project-description">Graph neural networks that fuse NOAA samples with NASA satellite data to flag microplastic
+                            hotspots, reaching F1 0.33 on an unseen region where Random Forest scored 0.</p>
+                        <ul class="tags">
+                        <li>GNN</li>
+                        <li>PyTorch Geometric</li>
+                        <li>Geospatial</li>
+                        <li>Satellite data</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="./assets/papers/predicting-marine-microplastics.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="research analytics">
+                    <div class="img-wrapper">
+                        <img src="./assets/images/attrition-paper.jpg" alt="Illustration of a manager and a young employee with different views on why employees leave" loading="lazy" width="1920" height="1080">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Management Analytics &middot; Paper</span>
+                        <h3 class="project-title">Half Right: Managers and Early-Career Attrition</h3>
+                        <p class="project-description">Mixed-methods pilot comparing senior manager interviews with a
+                            38-person survey. Managerial quality predicted attrition risk (AUC 0.85); workload did not
+                            differ by age, contrary to the "Gen Z" explanation managers gave.</p>
+                        <ul class="tags">
+                        <li>PCA</li>
+                        <li>Logistic regression</li>
+                        <li>Python</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/saanvi-kanodia/half-right-early-career-attrition" target="_blank"
+                                rel="noopener noreferrer">Code</a>
+                            <a href="./assets/papers/half-right-early-career-attrition.pdf"
+                                target="_blank" rel="noopener noreferrer">Paper</a>
+                            <a href="./assets/papers/half-right-presentation.pdf"
+                                target="_blank" rel="noopener noreferrer">Slides</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card contain-image" data-category="ml">
+                    <div class="img-wrapper" style="background: #f8f3e6;">
+                        <img src="./assets/images/ecommerce-agent.png" alt="Flow of the agentic support system: tickets are classified and clustered, four agents diagnose them, and replies are sent automatically or routed to human review"
+                            loading="lazy" width="900" height="1060">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Agentic AI</span>
+                        <h3 class="project-title">E-commerce Support Agents</h3>
+                        <p class="project-description">Hybrid ML and multi-agent system for e-commerce migration
+                            incidents. Investigator, Researcher, Analyst and Responder agents use clustering, semantic
+                            search and RAG, with confidence-based routing and human review.</p>
+                        <ul class="tags">
+                        <li>LangChain</li>
+                        <li>LangGraph</li>
+                        <li>RAG</li>
+                        <li>Streamlit</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/saanvi-kanodia/B076_CC_AgenticAI" target="_blank"
+                                rel="noopener noreferrer">Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="analytics">
+                    <div class="img-wrapper dark">
+                        <img style="object-position: 45% center;" src="./assets/images/netflix-wall.jpg"
+                            alt="Wall of Netflix show and film posters" loading="lazy" width="1400" height="787">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Business Analytics</span>
+                        <h3 class="project-title">Netflix Content Strategy</h3>
+                        <p class="project-description">Team case study on how creative, language and format choices
+                            predict audience ratings and guide content investment.</p>
+                        <ul class="tags">
+                        <li>Market analysis</li>
+                        <li>Data visualisation</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="./netflix-content-analysis.html"
+                                target="_blank" rel="noopener noreferrer">Case study</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="analytics">
+                    <div class="img-wrapper">
+                        <img style="object-position: center;" src="./assets/images/us-houses.jpg"
+                            alt="Aerial view of a suburban US neighbourhood of brick houses at sunset" loading="lazy" width="612" height="408">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Time Series</span>
+                        <h3 class="project-title">US House Value Forecast</h3>
+                        <p class="project-description">Forecasting US house values with Holt's linear trend model,
+                            with a report on the method and results.</p>
+                        <ul class="tags">
+                        <li>Holt's method</li>
+                        <li>Forecasting</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="https://github.com/saanvi-kanodia/House-Value-Prediction" target="_blank"
+                                rel="noopener noreferrer">Code</a>
+                            <a href="./assets/reports/holts-trend-forecast.pdf" target="_blank" rel="noopener noreferrer">Report</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="analytics">
+                    <div class="img-wrapper">
+                        <img style="object-position: center;" src="./assets/images/fmcg-brands.jpg"
+                            alt="Grid of Indian FMCG brand logos, including Aashirvaad, Sunfeast, Bingo and Savlon" loading="lazy" width="1112" height="818">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Financial Analytics</span>
+                        <h3 class="project-title">FMCG Ratio Analysis</h3>
+                        <p class="project-description">Liquidity, profitability and solvency comparison of India's top
+                            four FMCG companies, with an interactive dashboard.</p>
+                        <ul class="tags">
+                        <li>Power BI</li>
+                        <li>Excel</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="./assets/reports/fmcg-top4-analysis-dashboard.pdf" target="_blank"
+                                rel="noopener noreferrer">Report</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card" data-category="analytics">
+                    <div class="img-wrapper">
+                        <img src="./assets/images/hypothesis-testing.jpg" alt="Shark emerging from the water" loading="lazy" width="474" height="474">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Statistics</span>
+                        <h3 class="project-title">Shark Attack Hypothesis Testing</h3>
+                        <p class="project-description">Tested whether white sharks cause over 35% of shark attacks. They caused 36.2% of 2,049
+                            cases, but a z-test (p = 0.13) found this not significant.</p>
+                        <ul class="tags">
+                        <li>Hypothesis testing</li>
+                        <li>Z-test</li>
+                        <li>Data cleaning</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="./assets/reports/hypothesis-testing.pdf" target="_blank" rel="noopener noreferrer">Report</a>
                         </div>
                     </div>
                 </article>
@@ -512,7 +556,7 @@
 
             <div class="tiles">
                 <figure class="tile t-me">
-                    <img src="./assets/images/about-portrait.jpg" style="object-position: 50% 78%;" alt="Saanvi Kanodia in a navy college blazer" loading="lazy">
+                    <img src="./assets/images/about-portrait.jpg" style="object-position: 50% 78%;" alt="Saanvi Kanodia in a navy college blazer" loading="lazy" width="900" height="1200">
                 </figure>
                 <div class="tile t-bio">
                     <p class="bio-lead">I like figuring out why things work, and building models that hold up on real,
@@ -526,26 +570,26 @@
                     </div>
                     <div class="bio-end">
                         <p>Open to data science, ML and AI opportunities.</p>
-                        <a href="./assets/Saanvi_Kanodia_BTech_2.pdf" class="btn" target="_blank"
+                        <a href="./assets/Saanvi_Kanodia_BTech_5.pdf" class="btn" target="_blank"
                             rel="noopener noreferrer">Download Resume</a>
                     </div>
                 </div>
                 <figure class="tile t-iris">
-                    <img src="./assets/images/about-teaching-iris.jpg" style="object-position: 20% 40%;" alt="Saanvi teaching a Python session on the Iris dataset" loading="lazy"><figcaption>Teaching Python</figcaption>
+                    <img src="./assets/images/about-teaching-iris.jpg" style="object-position: 20% 40%;" alt="Saanvi teaching a Python session on the Iris dataset" loading="lazy" width="868" height="964"><figcaption>Teaching Python</figcaption>
                 </figure>
                 <p class="tile t-num t-papers"><strong>3</strong> research papers written</p>
                 <figure class="tile t-crowd">
-                    <img src="./assets/images/about-lecture-hall.jpg" style="object-position: 50% 78%;" alt="Lecture hall full of students after an ACM session" loading="lazy"><figcaption>Full house after an ACM session</figcaption>
+                    <img src="./assets/images/about-lecture-hall.jpg" style="object-position: 50% 78%;" alt="Lecture hall full of students after an ACM session" loading="lazy" width="1200" height="900"><figcaption>Full house after an ACM session</figcaption>
                 </figure>
                 <figure class="tile t-gold">
-                    <img src="./assets/images/about-gold-panel.jpg" style="object-position: 50% 72%;" alt="Student chapter leads on stage at the GOLD leadership event" loading="lazy"><figcaption>On stage at GOLD</figcaption>
+                    <img src="./assets/images/about-gold-panel.jpg" style="object-position: 50% 72%;" alt="Student chapter leads on stage at the GOLD leadership event" loading="lazy" width="1200" height="900"><figcaption>On stage at GOLD</figcaption>
                 </figure>
-                <p class="tile t-num t-projects"><strong>10</strong> projects across ML, AI and analytics</p>
+                <p class="tile t-num t-projects"><strong>12</strong> projects across ML, AI and analytics</p>
                 <figure class="tile t-ens">
-                    <img src="./assets/images/about-teaching-ensemble.jpg" style="object-position: 42% 46%;" alt="Saanvi presenting a slide on ensemble learning to a class" loading="lazy"><figcaption>Explaining ensemble learning</figcaption>
+                    <img src="./assets/images/about-teaching-ensemble.jpg" style="object-position: 42% 46%;" alt="Saanvi presenting a slide on ensemble learning to a class" loading="lazy" width="1147" height="1200"><figcaption>Explaining ensemble learning</figcaption>
                 </figure>
                 <figure class="tile t-acm">
-                    <img src="./assets/images/acm-team.jpg" style="object-position: 50% 50%;" alt="ACM MPSTME student chapter team at an event" loading="lazy"><figcaption>The ACM MPSTME team</figcaption>
+                    <img src="./assets/images/acm-team.jpg" style="object-position: 50% 50%;" alt="ACM MPSTME student chapter team at an event" loading="lazy" width="1079" height="409"><figcaption>The ACM MPSTME team</figcaption>
                 </figure>
                 <div class="tile t-kit">
                     <h3>Toolkit</h3>
@@ -600,13 +644,13 @@
                 <div class="contact-links">
                     <a href="https://www.linkedin.com/in/saanvi-kanodia/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://github.com/saanvi-kanodia" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="./assets/Saanvi_Kanodia_BTech_2.pdf" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;</a>
+                    <a href="./assets/Saanvi_Kanodia_BTech_5.pdf" target="_blank" rel="noopener noreferrer">R&eacute;sum&eacute;</a>
                 </div>
             </div>
             <div class="contact-art">
                 <figure class="print">
                     <img src="./assets/images/contact-landscape.jpg"
-                        alt="Stippled print of a blue sky over a coral hill, trees and water" loading="lazy">
+                        alt="Stippled print of a blue sky over a coral hill, trees and water" loading="lazy" width="1116" height="1116">
                     <canvas aria-hidden="true"></canvas>
                 </figure>
                 <p class="print-hint">Run your cursor or finger across the print.</p>
@@ -641,7 +685,7 @@
 
         // The wheel of project pictures around the name
         (() => {
-            const pics = ['wall-defect', 'microplastics-turtle', 'attrition-paper', 'ecommerce-agent', 'netflix-wall', 'fitcheck-app', 'us-houses', 'fmcg-brands', 'hypothesis-testing', 'variance-analysis', 'pdf-editor'];
+            const pics = ['wall-defect', 'microplastics-turtle', 'attrition-paper', 'ecommerce-agent', 'netflix-wall', 'fitcheck-app', 'us-houses', 'fmcg-brands', 'hypothesis-testing', 'variance-analysis', 'pdf-editor', 'notedown'];
             const wheel = document.getElementById('orbit');
             const all = [...pics, ...pics];
             wheel.style.setProperty('--n', all.length);
