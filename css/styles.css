@@ -968,6 +968,15 @@ ul {
 }
 
 /* ============ Experience ============ */
+/* No section card here: the heading and the role cards sit straight on the page. */
+#experience {
+    padding: 8px 0 0;
+    background: none;
+    box-shadow: none;
+}
+
+#experience .exp-list { margin-inline: 0; }
+
 /* One solid colour card per role: heading strip, the headline result, then the notes.
    .is-piled (set by the script when it fits the screen) makes them stack while scrolling. */
 .exp-list {
