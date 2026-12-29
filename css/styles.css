@@ -988,9 +988,10 @@ ul {
     color: var(--fg);
 }
 
-.is-stars { --art: url("../assets/images/experience/stars.svg"); }
-.is-rays  { --art: url("../assets/images/experience/rays.svg"); --bg: #bf4327; }
-.is-bars  { --art: url("../assets/images/experience/bars.svg"); --bg: #2a5fb4; }
+/* card colours come from each company's logo; --pop is the logo's second colour, used on the big figure */
+.is-stars { --art: url("../assets/images/experience/stars.svg"); --bg: #233e84; --pop: #f15a2b; }
+.is-rays  { --art: url("../assets/images/experience/rays.svg"); --bg: #d04a02; }
+.is-bars  { --art: url("../assets/images/experience/bars.svg"); --bg: #0c0c0c; --pop: #ff1639; border: 2px solid var(--pop); }
 .is-rings { --art: url("../assets/images/experience/rings.svg"); --bg: #ecbd52; --fg: #1d2422; }
 
 .is-piled .exp {
@@ -1017,6 +1018,13 @@ ul {
 }
 
 .exp-date { text-align: right; }
+
+/* company logo in place of the name: a one-colour mark in the card's text colour */
+.exp-logo {
+    display: block;
+    width: auto;
+    height: var(--logo-h, 1.4em);
+}
 
 .exp-body {
     flex: 1;
@@ -1045,6 +1053,7 @@ ul {
     font-weight: 600;
     line-height: 0.9;
     letter-spacing: -0.07em;
+    color: var(--pop, inherit);
 }
 
 .exp-art {
