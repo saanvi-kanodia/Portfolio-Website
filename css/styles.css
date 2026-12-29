@@ -652,6 +652,38 @@ ul {
     color: #fff;
 }
 
+/* Each app's words sit on that app's own main colour instead of the card colour. The panel sets its
+   own ink, so it reads the same in the light and dark themes. */
+.project-card[data-app="fitcheck"] { --app-bg: #d4f26a; --app-ink: #1c1d1a; } /* lime on charcoal */
+.project-card[data-app="variance"] { --app-bg: #1f5aa6; --app-ink: #ffffff; } /* button blue */
+.project-card[data-app="pdf"] { --app-bg: #ffab00; --app-ink: #1f1a10; }      /* amber top bar */
+.project-card[data-app="notedown"] { --app-bg: #b9a6ff; --app-ink: #15132b; } /* logo violet */
+
+.project-card[data-app] .project-info {
+    background: var(--app-bg);
+    color: var(--app-ink);
+    --ink: var(--app-ink);
+    --ink-soft: color-mix(in srgb, var(--app-ink) 76%, var(--app-bg));
+    --pill: var(--app-ink);
+    --pill-ink: var(--app-bg);
+}
+
+/* the field block keeps its colour; a ring in the panel's ink keeps it clear of the background */
+.project-card[data-app] .project-info::after {
+    box-shadow: 0 0 0 2px var(--app-ink);
+}
+
+.project-card[data-app] .project-actions a:hover {
+    color: var(--app-ink);
+    border-color: transparent;
+}
+
+.project-card[data-app] .project-actions a:last-child:hover {
+    background: var(--app-ink);
+    color: var(--app-bg);
+    opacity: 0.82;
+}
+
 @media (min-width: 641px) {
     .project-card[data-category~="apps"] {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
