@@ -981,10 +981,14 @@ ul {
    .is-piled (set by the script when it fits the screen) makes them stack while scrolling. */
 .exp-list {
     --strip: 68px;
+    --r: 24px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
 }
+
+/* No gap between cards: each one tucks under the rounded top of the next */
+.exp + .exp { margin-top: calc(-1 * var(--r)); }
+.exp-list .exp:not(:last-child) { padding-bottom: calc(34px + var(--r)); border-radius: var(--r) var(--r) 0 0; }
 
 .exp {
     --bg: #1f4f41;
@@ -992,7 +996,7 @@ ul {
     display: flex;
     flex-direction: column;
     padding: 0 32px 34px;
-    border-radius: 24px;
+    border-radius: var(--r);
     background: var(--bg);
     color: var(--fg);
 }
@@ -1111,8 +1115,9 @@ ul {
 }
 
 @media (max-width: 768px) {
-    .exp-list { --strip: 62px; gap: 12px; margin-inline: -10px; }
-    .exp { padding: 0 20px 24px; border-radius: 20px; }
+    .exp-list { --strip: 62px; --r: 20px; margin-inline: -10px; }
+    .exp { padding: 0 20px 24px; }
+    .exp-list .exp:not(:last-child) { padding-bottom: calc(24px + var(--r)); }
 
     .exp-body { grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 18px; padding-top: 18px; }
     .exp-art { display: block; width: 92px; }
