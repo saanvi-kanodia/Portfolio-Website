@@ -992,7 +992,7 @@ ul {
 .is-stars { --art: url("../assets/images/experience/stars.svg"); --bg: #233e84; --pop: #f15a2b; }
 .is-rays  { --art: url("../assets/images/experience/rays.svg"); --bg: #d04a02; }
 .is-bars  { --art: url("../assets/images/experience/bars.svg"); --bg: #0c0c0c; --pop: #ff1639; border: 2px solid var(--pop); }
-.is-rings { --art: url("../assets/images/experience/rings.svg"); --bg: #ecbd52; --fg: #1d2422; }
+.is-rings { --art: url("../assets/images/experience/rings.svg"); --bg: #7bbfea; --fg: #111111; }
 
 .is-piled .exp {
     position: sticky;
@@ -1092,6 +1092,7 @@ ul {
     }
 
     .exp-head h3 { grid-column: 1 / -1; font-size: 1.2rem; }
+    .exp-logo { max-height: 1.75em; }
 }
 
 @media (max-width: 350px) {
