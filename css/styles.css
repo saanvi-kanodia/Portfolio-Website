@@ -1750,24 +1750,53 @@ footer {
         padding-top: 4px;
     }
 
+    /* A short opener: number and title on one line, no spine (it only repeated the title) */
     .projects-opener {
         grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 20px;
+        padding: 22px 20px 16px;
     }
 
-    .po-art {
+    .po-art,
+    .po-spine {
         display: none;
     }
 
-    .po-spine {
-        flex-direction: row;
-        align-items: center;
-        padding: 0 0 16px;
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
+    .po-txt {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: end;
+        gap: 10px 12px;
     }
 
-    .po-vert {
-        writing-mode: horizontal-tb;
+    .projects-opener .part-num {
+        font-size: 2.6rem;
+    }
+
+    .po-kicker {
+        font-size: 1.15rem;
+        font-weight: 600;
+    }
+
+    .po-sub,
+    .filters {
+        grid-column: 1 / -1;
+    }
+
+    .po-sub {
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .filters {
+        gap: 0 14px;
+        margin-top: 0;
+    }
+
+    [data-theme] .projects-opener .filter {
+        gap: 6px;
+        padding: 4px 0;
+        font-size: 0.74rem;
     }
 
 }
