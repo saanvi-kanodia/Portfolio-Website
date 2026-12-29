@@ -623,10 +623,11 @@
                 <p class="part-num"><span>Part.</span>04</p>
                 <h2 class="contact-kicker">Let's talk</h2>
                 <p class="contact-sub">Reach out if you're interested in working on a project, creating a product together, or have anything exciting to tell me about. I'm also open to data science, ML and AI roles.</p>
-                <form class="contact-form" id="contact-form" action="https://formsubmit.co/saanvi.kanodia05@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New message from your portfolio">
-                    <input type="hidden" name="_template" value="table">
-                    <input class="cf-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="8996990a-d285-4fe3-b56c-bbc45b2d252e">
+                    <input type="hidden" name="subject" value="New message from your portfolio">
+                    <input type="hidden" name="from_name" value="Portfolio contact form">
+                    <input class="cf-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                     <div class="cf-field">
                         <label for="cf-name">Name</label>
                         <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required>
@@ -819,7 +820,7 @@
             });
         });
 
-        // Contact form: sends in the background through FormSubmit; if that fails, offers the same message as an email
+        // Contact form: sends in the background through Web3Forms; if that fails, offers the same message as an email
         const form = document.getElementById('contact-form');
         form.addEventListener('submit', async e => {
             e.preventDefault();
@@ -830,13 +831,13 @@
             btn.textContent = 'Sending';
             status.textContent = '';
             try {
-                const res = await fetch(form.action.replace('.co/', '.co/ajax/'), {
+                const res = await fetch(form.action, {
                     method: 'POST',
                     headers: { Accept: 'application/json' },
                     body: data
                 });
                 const out = await res.json();
-                if (!res.ok || String(out.success) !== 'true') throw new Error(out.message);
+                if (!res.ok || out.success !== true) throw new Error(out.message);
                 form.reset();
                 status.textContent = "Thanks, your message is on its way. I'll get back to you soon.";
             } catch (err) {
