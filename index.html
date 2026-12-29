@@ -246,7 +246,7 @@
 
                 <article class="project-card" data-app="notedown" data-category="apps">
                     <div class="img-wrapper dark">
-                        <img style="object-position: left top;" src="./assets/images/notedown.webp" alt="NoteDown in its Space theme: a sidebar of notebooks and pages beside a page titled Weekend plan with a checklist, over a photo of the space station above Earth"
+                        <img style="object-position: left top;" src="./assets/images/notedown.webp" alt="NoteDown in its Space theme: a sidebar of notebooks and pages beside a page titled Companies to apply to with a table of companies and career links, over a photo of the space station above Earth"
                             loading="lazy" width="1600" height="1067">
                     </div>
                     <div class="project-info">
@@ -800,60 +800,6 @@
             });
         });
 
-        // Phones: project cards pile up as you scroll (styles under "stacking cards")
-        (() => {
-            const wanted = matchMedia('(max-width: 640px) and (prefers-reduced-motion: no-preference)');
-            let pile = [], tops = [], cardH = 0, queued = false;
-
-            function paint() {
-                queued = false;
-                let above = 0; // how many cards have landed on this one, counting part-way ones
-                const y = pile.map(c => c.getBoundingClientRect().top);
-                for (let i = pile.length - 1; i >= 0; i--) {
-                    pile[i].style.setProperty('--s', (1 - 0.022 * Math.min(above, 6)).toFixed(4));
-                    above += Math.min(1, Math.max(0, 1 - (y[i] - tops[i]) / cardH));
-                }
-            }
-
-            function layout() {
-                grid.classList.remove('is-stacked');
-                cards.forEach(c => ['--i', '--s'].forEach(v => c.style.removeProperty(v)));
-                grid.style.removeProperty('--card-h');
-                pile = [];
-                if (!wanted.matches) return;
-                const list = visibleCards();
-                cardH = Math.ceil(Math.max(...list.map(c => c.offsetHeight)));
-                list.forEach((c, i) => c.style.setProperty('--i', i));
-                grid.style.setProperty('--card-h', cardH + 'px');
-                grid.classList.add('is-stacked');
-                const t = list.map(c => parseFloat(getComputedStyle(c).top));
-                // Too short a screen (a phone on its side) would hide the bottom of the last cards: plain list instead
-                if (t[t.length - 1] + cardH > document.documentElement.clientHeight - 8) {
-                    grid.classList.remove('is-stacked');
-                    return;
-                }
-                pile = list;
-                tops = t;
-                paint();
-            }
-
-            layout();
-            document.fonts.ready.then(layout);
-            let w = innerWidth;
-            // Phone browsers fire resize as the address bar hides; only a new width or a big height change matters
-            let h = innerHeight;
-            addEventListener('resize', () => {
-                if (innerWidth === w && Math.abs(innerHeight - h) < 120) return;
-                w = innerWidth;
-                h = innerHeight;
-                layout();
-            });
-            filters.forEach(b => b.addEventListener('click', layout));
-            addEventListener('scroll', () => {
-                if (pile.length && !queued) { queued = true; requestAnimationFrame(paint); }
-            }, { passive: true });
-        })();
-
         document.getElementById('pd-prev').addEventListener('click', () => step(-1));
         document.getElementById('pd-next').addEventListener('click', () => step(1));
         document.getElementById('pd-close').addEventListener('click', () => dlg.close());
@@ -1037,12 +983,11 @@
         })();
 
         // Experience: the role cards pile up under the nav, each leaving its heading strip showing.
-        // Only on wider screens, and only when the finished pile fits; otherwise it is a plain list.
+        // Only when the finished pile fits on the screen; otherwise it is a plain list.
         (() => {
             const list = document.getElementById('exp-list');
             const cards = [...list.children];
             const calm = matchMedia('(prefers-reduced-motion: reduce)');
-            const phone = matchMedia('(max-width: 768px)'); // phones get the plain list
             let last = '';
             const fit = () => {
                 const size = innerWidth + 'x' + innerHeight;
@@ -1053,7 +998,7 @@
                 const tall = Math.max(...cards.map(c => c.offsetHeight));
                 const nav = document.querySelector('.topnav').offsetHeight;
                 const strip = parseFloat(getComputedStyle(list).getPropertyValue('--strip'));
-                if (calm.matches || phone.matches || nav + 12 + strip * (cards.length - 1) + tall > innerHeight) return;
+                if (calm.matches || nav + 12 + strip * (cards.length - 1) + tall > innerHeight) return;
                 list.style.setProperty('--h', tall + 'px');
                 list.classList.add('is-piled');
             };

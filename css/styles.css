@@ -1782,28 +1782,6 @@ footer {
 
 }
 
-/* ============ Projects on phones: stacking cards ============ */
-/* Each card sticks a little lower than the one before, so the next slides over it and the edges of the
-   pile stay visible. The script adds .is-stacked when the screen has room, and sets --i (place in the
-   pile), --card-h (tallest card, so they all cover each other) and --s (shrink as cards land on top).
-   Flex rather than grid: a sticky grid item cannot leave its own row. */
-.projects-grid.is-stacked {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-}
-
-.is-stacked .project-card {
-    position: sticky;
-    top: calc(var(--nav-h) + 12px + var(--i, 0) * 7px);
-    flex: none;
-    grid-template-rows: auto 1fr;
-    height: var(--card-h, auto);
-    scale: var(--s, 1);
-    transform-origin: top center;
-    box-shadow: 0 0 0 1px var(--line), 0 -8px 20px -8px rgba(0, 0, 0, 0.28);
-}
-
 /* ============ Light theme colours ============ */
 /* Off-white page, white cards, deep-green pills */
 [data-theme="light"] {
