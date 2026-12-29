@@ -984,6 +984,8 @@ ul {
     --r: 24px;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    /* the pile ends in the last card's rounded bottom: the square cards behind it must not show at its corners */
+    clip-path: inset(0 round var(--r));
 }
 
 /* No gap between cards: each one tucks under the rounded top of the next */
