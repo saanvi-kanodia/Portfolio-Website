@@ -1034,11 +1034,12 @@
         })();
 
         // Experience: the role cards pile up under the nav, each leaving its heading strip showing.
-        // Only when the finished pile fits on the screen; otherwise it is a plain list.
+        // Only on wider screens, and only when the finished pile fits; otherwise it is a plain list.
         (() => {
             const list = document.getElementById('exp-list');
             const cards = [...list.children];
             const calm = matchMedia('(prefers-reduced-motion: reduce)');
+            const phone = matchMedia('(max-width: 768px)'); // phones get the plain list
             let last = '';
             const fit = () => {
                 const size = innerWidth + 'x' + innerHeight;
@@ -1049,7 +1050,7 @@
                 const tall = Math.max(...cards.map(c => c.offsetHeight));
                 const nav = document.querySelector('.topnav').offsetHeight;
                 const strip = parseFloat(getComputedStyle(list).getPropertyValue('--strip'));
-                if (calm.matches || nav + 12 + strip * (cards.length - 1) + tall > innerHeight) return;
+                if (calm.matches || phone.matches || nav + 12 + strip * (cards.length - 1) + tall > innerHeight) return;
                 list.style.setProperty('--h', tall + 'px');
                 list.classList.add('is-piled');
             };
